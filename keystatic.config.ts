@@ -1,11 +1,11 @@
 import { config, collection, fields } from "@keystatic/core";
 
-// GitHub mode: you sign in with GitHub and every save is committed to the repo,
-// which triggers a Vercel deploy. Needs the GitHub App env vars
-// (KEYSTATIC_GITHUB_CLIENT_ID, KEYSTATIC_GITHUB_CLIENT_SECRET, KEYSTATIC_SECRET,
-// NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG) locally in .env and in Vercel.
+// Local mode: edits are written straight to files in this repo (for `npm run dev`).
+// For editing on the live Vercel site, switch to
+//   storage: { kind: "github", repo: "peterpantv6-debug/signal-blog" }
+// which signs you in with GitHub and commits each save.
 export default config({
-  storage: { kind: "github", repo: "peterpantv6-debug/signal-blog" },
+  storage: { kind: "local" },
   ui: { brand: { name: "Signal" } },
   collections: {
     posts: collection({
