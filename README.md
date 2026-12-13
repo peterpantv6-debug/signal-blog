@@ -28,3 +28,7 @@ npm run build && npm start   # production
 - `lib/stories.ts`: story data. Topic tags for the filters were assigned by hand because the design doesn't define them.
 
 The newsletter form only shows a thank-you message. Hook it up to your mailing-list provider in `components/Newsletter.tsx`.
+
+## Deploy
+
+The repo is linked to Vercel, so every push to `main` deploys automatically.
