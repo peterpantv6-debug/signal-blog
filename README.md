@@ -29,6 +29,24 @@ npm run build && npm start   # production
 
 The newsletter form only shows a thank-you message. Hook it up to your mailing-list provider in `components/Newsletter.tsx`.
 
+## Working with AI coding agents
+
+The repo includes instruction files that coding agents read automatically:
+
+| File | Read by | What it's for |
+| --- | --- | --- |
+| `AGENTS.md` | Codex, Cursor, Copilot, Claude Code (through `CLAUDE.md`) and other agents | The shared rules: commands, project layout, current state, code style, and the warning that pushing to `main` deploys live |
+| `CLAUDE.md` | Claude Code | Starts with `@AGENTS.md` to pull in the shared rules, then adds Claude-specific notes. Keep shared rules in `AGENTS.md` so they're written once |
+| `.claude/skills/<name>/SKILL.md` | Claude Code | Skills: step-by-step procedures Claude loads when a task matches the skill's `description`. Add a new skill as a new folder |
+
+Current skills:
+
+- `add-blog-post`: adds a post in both places it currently lives (`content/posts/*.mdoc` and `lib/stories.ts`) and ships it on a branch.
+
+Personal, uncommitted settings go in `.claude/settings.local.json` or `CLAUDE.local.md`. Both are in `.gitignore`.
+
+When the project changes (for example, once pages read from Keystatic), update `AGENTS.md` and the skill so agents don't follow stale steps.
+
 ## Deploy
 
 The repo is linked to Vercel, so every push to `main` deploys automatically.
