@@ -159,6 +159,13 @@ img, svg { display: block; max-width: 100%; }
 .prose p { font-size: 18px; line-height: 31px; color: var(--muted); }
 .prose h2 { font-size: 32px; line-height: 40px; font-weight: 700; scroll-margin-top: 24px; }
 .prose blockquote { background: var(--sand); border-radius: 6px; padding: 28px; font-size: 25px; line-height: 35px; font-weight: 700; }
+/* Post bodies come from Markdown, so style the elements an editor can produce. */
+.prose blockquote p { font: inherit; color: inherit; }
+.prose h3 { font-size: 24px; line-height: 32px; font-weight: 700; scroll-margin-top: 24px; }
+.prose ul, .prose ol { padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; font-size: 18px; line-height: 31px; color: var(--muted); }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }
+.prose strong { color: var(--ink); }
+.prose img { border-radius: 6px; }
 .share { display: flex; align-items: center; gap: 20px; }
 .share .label { font-size: 11px; font-weight: 700; color: var(--muted); }
 .share a, .share button { font-size: 13px; font-weight: 600; white-space: pre; background: none; border: 0; cursor: pointer; color: var(--ink); }

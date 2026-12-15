@@ -137,8 +137,9 @@ export function ArticleHeroIllustration() {
   );
 }
 
-const CARD_ART: Record<number, ReactNode> = {
-  1: (
+// Keyed by post slug (the file name in content/posts). A post without art shows an empty frame.
+const CARD_ART: Record<string, ReactNode> = {
+  "human-side-of-ai": (
     <>
       <R x={0} y={0} w={408} h={210} fill={LILAC} />
       <C x={151} y={17} d={176} fill={LIME} />
@@ -147,7 +148,7 @@ const CARD_ART: Record<number, ReactNode> = {
       <R x={36} y={170} w={94} h={5} fill="#716b9e" r={2.5} />
     </>
   ),
-  2: (
+  "thoughtful-digital-future": (
     <>
       <R x={0} y={0} w={408} h={210} fill="#d8e3d4" />
       <C x={248} y={-10} d={180} fill={LIME} />
@@ -156,7 +157,7 @@ const CARD_ART: Record<number, ReactNode> = {
       <R x={86} y={150} w={96} h={5} fill="#a7b1a4" r={2.5} />
     </>
   ),
-  3: (
+  "ideas-meet-machines": (
     <>
       <R x={0} y={0} w={408} h={210} fill={DARK} />
       {[54, 112, 170, 228, 286].map((x) => <R key={x} x={x} y={39} w={30} h={130} fill="#454a52" r={3} />)}
@@ -164,7 +165,7 @@ const CARD_ART: Record<number, ReactNode> = {
       <C x={179} y={73} d={64} fill={DARK} />
     </>
   ),
-  4: (
+  "going-offline": (
     <>
       <R x={0} y={0} w={408} h={210} fill="#e5d3bf" />
       <C x={46} y={27} d={160} fill={LILAC} />
@@ -173,7 +174,7 @@ const CARD_ART: Record<number, ReactNode> = {
       <R x={189} y={146} w={82} h={5} fill="#7f808c" r={2.5} />
     </>
   ),
-  5: (
+  "small-interfaces": (
     <>
       <R x={0} y={0} w={408} h={210} fill="#dce7c6" />
       <R x={67} y={39} w={270} h={130} fill={PAPER} r={10} />
@@ -183,7 +184,7 @@ const CARD_ART: Record<number, ReactNode> = {
       <R x={198} y={108} w={92} h={8} fill="#b2bead" r={4} />
     </>
   ),
-  6: (
+  "staying-curious": (
     <>
       <R x={0} y={0} w={408} h={210} fill="#d9d5e9" />
       <C x={114} y={12} d={186} fill={PAPER} />
@@ -194,6 +195,6 @@ const CARD_ART: Record<number, ReactNode> = {
   ),
 };
 
-export function CardIllustration({ id }: { id: number }) {
-  return <Svg w={408} h={210}>{CARD_ART[id]}</Svg>;
+export function CardIllustration({ slug }: { slug: string }) {
+  return <Svg w={408} h={210}>{CARD_ART[slug]}</Svg>;
 }
