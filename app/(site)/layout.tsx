@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import Newsletter from "@/components/Newsletter";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
@@ -20,11 +19,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable}>
       <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <Nav />
-        <main>
-          {children}
-          <Newsletter />
-        </main>
+        {/* The newsletter signup (components/Newsletter.tsx) is hidden until it is
+            connected to a mailing-list service. See README, "Newsletter". */}
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
       </body>
     </html>

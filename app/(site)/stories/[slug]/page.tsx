@@ -7,7 +7,7 @@ import CopyLinkButton from "@/components/CopyLinkButton";
 import { ArticleHeroIllustration } from "@/components/Illustrations";
 import StoryCard from "@/components/StoryCard";
 import { getAllPosts, renderBody } from "@/lib/posts";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { storyHref, topicLabel } from "@/lib/stories";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,6 +48,7 @@ export default async function ArticlePage({ params }: Props) {
   const index = posts.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const post = posts[index];
+  const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(new URL(storyHref(post.slug), SITE_URL).href)}`;
 
   // "Keep exploring" shows the next three posts, wrapping around.
   const related = Array.from({ length: Math.min(3, posts.length - 1) }, (_, i) => posts[(index + 1 + i) % posts.length]);
@@ -87,7 +88,7 @@ export default async function ArticlePage({ params }: Props) {
               <div className="share">
                 <span className="label">SHARE THIS STORY</span>
                 <CopyLinkButton />
-                <a href="#">{"LinkedIn  ↗"}</a>
+                <a href={shareUrl} target="_blank" rel="noopener noreferrer">{"LinkedIn  ↗"}</a>
               </div>
             </div>
           </div>

@@ -22,13 +22,24 @@ export default config({
       path: "content/posts/*",
       format: { contentField: "content" },
       entryLayout: "content",
-      columns: ["draft", "category", "publishedDate"],
+      columns: ["draft", "featured", "category", "publishedDate"],
       schema: {
         title: fields.slug({ name: { label: "Title" } }),
         draft: fields.checkbox({
           label: "Draft",
           description: "Hidden from the live site while ticked. Untick it to publish.",
           defaultValue: true,
+        }),
+        featured: fields.checkbox({
+          label: "Featured",
+          description:
+            "Show this post in a large block on the home page and the stories page. The two newest featured posts are used. Drafts are never shown.",
+          defaultValue: false,
+        }),
+        featureText: fields.text({
+          label: "Feature blurb",
+          description: "Optional. A longer line for the large featured block. The summary is used if this is empty.",
+          multiline: true,
         }),
         summary: fields.text({ label: "Summary", description: "One line shown on story cards", multiline: true }),
         category: fields.text({ label: "Category", defaultValue: "PERSPECTIVES" }),

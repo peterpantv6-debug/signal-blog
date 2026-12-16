@@ -1,0 +1,22 @@
+# Checks that the site still type-checks and builds before a branch is merged.
+# Vercel also builds every push and keeps the old site live if a build fails;
+# this catches the problem on the branch, before it reaches main.
+name: Build check
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build

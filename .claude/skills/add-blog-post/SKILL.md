@@ -17,6 +17,7 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
    ---
    title: <Title, ending with a period like the others>
    draft: <true to keep it hidden, false to publish>
+   featured: <true to show it in the large blocks on the home and stories pages, else false>
    summary: <one line shown on cards>
    category: <UPPERCASE label, e.g. PERSPECTIVES>
    topic: <ai | digital | creativity>
@@ -42,3 +43,4 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
 
 - The first paragraph of the body renders as the large lede, and each `##` heading is listed under "On this page".
 - Posts are ordered by `publishedDate`, oldest first.
+- `featured: true` puts a post in the large blocks: the two newest featured posts on the home page, the newest on `/stories`. An optional `featureText` gives those blocks a longer line than the summary. Only feature a post if the person asks.

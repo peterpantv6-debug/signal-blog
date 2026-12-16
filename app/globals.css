@@ -26,6 +26,16 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 button, input { font: inherit; }
 img, svg { display: block; max-width: 100%; }
 
+/* Keyboard focus: a clear ring on whatever Tab lands on. Mouse clicks don't show it. */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+.footer :focus-visible, .feature.dark :focus-visible { outline-color: var(--lime); }
+main:focus { outline: none; }
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 10;
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 6px;
+}
+.skip-link:focus { top: 16px; }
+
 .wrap { width: 100%; max-width: var(--page-max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 
 /* Small type helpers */
@@ -52,12 +62,14 @@ img, svg { display: block; max-width: 100%; }
 .brand .word { font-size: 24px; }
 .nav-links { display: flex; gap: 36px; font-size: 14px; font-weight: 500; }
 .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
-.nav-actions { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; }
 
 /* Illustrations */
 .illo { border-radius: 8px; overflow: hidden; flex-shrink: 0; }
 .illo svg { width: 100%; height: auto; }
 .illo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature.dark .illo img { aspect-ratio: 560 / 410; }
+.feature.light .illo img { aspect-ratio: 634 / 410; }
+.featured .illo img { aspect-ratio: 588 / 430; }
 
 /* Story cards */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
@@ -80,6 +92,7 @@ img, svg { display: block; max-width: 100%; }
 .signup { width: 596px; max-width: 100%; display: flex; flex-direction: column; gap: 12px; }
 .signup-field { display: flex; align-items: center; justify-content: space-between; background: var(--paper); border-radius: 6px; padding: 7px 7px 7px 20px; }
 .signup-field input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; color: var(--ink); outline: none; }
+.signup-field:focus-within { box-shadow: 0 0 0 2px var(--ink); }
 .signup-field input::placeholder { color: #7d8278; }
 .signup-field .btn { background: var(--ink); color: #fff; border-radius: 4px; padding: 15px 20px; font-size: 14px; }
 .signup small { font-size: 12px; color: #536045; }
@@ -93,7 +106,6 @@ img, svg { display: block; max-width: 100%; }
 .footer-links { display: flex; gap: 36px; font-size: 14px; font-weight: 500; }
 .footer-details { font-size: 12px; }
 .footer-details p { color: #a5aba6; }
-.footer-details .social { display: flex; gap: 40px; font-weight: 500; white-space: pre; }
 
 /* ---------- Home ---------- */
 .hero .wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 66px; padding-bottom: 72px; }
@@ -188,7 +200,7 @@ img, svg { display: block; max-width: 100%; }
 }
 @media (max-width: 900px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .nav-links { display: none; }
+  .nav-links { gap: 24px; }
   .toc { display: none; }
 }
 @media (max-width: 640px) {
@@ -198,7 +210,6 @@ img, svg { display: block; max-width: 100%; }
   .feature-copy h2, .featured-copy h2 { font-size: 34px; line-height: 40px; letter-spacing: -1px; }
   .index-head h1, .article-head h1 { font-size: 40px; line-height: 46px; letter-spacing: -1.4px; }
   .newsletter-intro h2 { font-size: 30px; line-height: 36px; }
-  .nav-actions > a:first-child { display: none; }
   .footer-top, .footer-details { flex-direction: column; align-items: flex-start; gap: 20px; }
   .footer-links { flex-wrap: wrap; gap: 20px; }
 }

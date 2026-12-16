@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+// The year is set when the site is built, and every save in Keystatic rebuilds it.
 export default function Footer() {
   return (
     <footer className="footer">
@@ -12,16 +13,10 @@ export default function Footer() {
           <nav className="footer-links" aria-label="Footer">
             <Link href="/stories">Stories</Link>
             <Link href="/stories#latest">Topics</Link>
-            <a href="#">About</a>
-            <a href="#">Contact</a>
           </nav>
         </div>
         <div className="footer-details">
-          <p>© 2025 Signal Journal. Made for curious minds.</p>
-          <div className="social">
-            <a href="#">{"Instagram   ↗"}</a>
-            <a href="#">{"LinkedIn   ↗"}</a>
-          </div>
+          <p>{`© ${new Date().getFullYear()} Signal Journal. Made for curious minds.`}</p>
         </div>
       </div>
     </footer>
