@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "All stories", alternates: { canonica
 
 export default async function StoriesPage() {
   const stories = await getAllStories();
-  // The newest published post with "Featured" ticked in Keystatic, if any.
+  // The newest published post is always the featured story.
   const [featured] = featuredStories(stories);
 
   return (

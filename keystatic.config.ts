@@ -33,7 +33,7 @@ export default config({
         featured: fields.checkbox({
           label: "Featured",
           description:
-            "Show this post in a large block on the home page and the stories page. The two newest featured posts are used. Drafts are never shown.",
+            "No longer used: the newest published post is featured automatically on the home page and the stories page.",
           defaultValue: false,
         }),
         featureText: fields.text({
