@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AiIllustration } from "@/components/Illustrations";
+import FeatureArt from "@/components/FeatureArt";
 import StoryGrid from "@/components/StoryGrid";
 import { getAllStories } from "@/lib/posts";
-import { storyHref } from "@/lib/stories";
+import { featuredStories, storyHref } from "@/lib/stories";
 
 export const metadata: Metadata = { title: "All stories", alternates: { canonical: "/stories" } };
 
-// The featured block is design copy for this post. It hides while the post is a draft.
-const FEATURED_SLUG = "human-side-of-ai";
-
 export default async function StoriesPage() {
   const stories = await getAllStories();
-  const showFeatured = stories.some((s) => s.slug === FEATURED_SLUG);
+  // The newest published post with "Featured" ticked in Keystatic, if any.
+  const [featured] = featuredStories(stories);
 
   return (
     <>
@@ -24,16 +22,16 @@ export default async function StoriesPage() {
         </div>
       </section>
 
-      {showFeatured && (
+      {featured && (
         <section className="featured">
           <div className="wrap">
-            <div className="illo"><AiIllustration /></div>
+            <div className="illo"><FeatureArt story={featured} fallback="ai" width={588} height={430} /></div>
             <div className="featured-copy">
-              <p className="eyebrow">{"FEATURED STORY   /   PERSPECTIVES"}</p>
-              <h2>The human side of artificial intelligence.</h2>
-              <p>Beyond the hype and the headlines, what does it mean to build, create, and think alongside AI?</p>
-              <div className="meta"><span>6 MIN READ</span></div>
-              <Link className="btn btn-lime" href={storyHref(FEATURED_SLUG)}>{"Read the story  ↗"}</Link>
+              <p className="eyebrow">{`FEATURED STORY   /   ${featured.category}`}</p>
+              <h2>{featured.title}</h2>
+              <p>{featured.featureText}</p>
+              <div className="meta"><span>{`${featured.minutes} MIN READ`}</span></div>
+              <Link className="btn btn-lime" href={storyHref(featured.slug)}>{"Read the story  ↗"}</Link>
             </div>
           </div>
         </section>

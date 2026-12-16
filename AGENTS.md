@@ -11,10 +11,11 @@ Signal is a small editorial blog built from the "Simple Blog" Figma design. Next
 ```bash
 npm install
 npm run dev      # http://localhost:3000, Keystatic admin at /keystatic
+npm run typecheck  # type-check only (tsc --noEmit)
 npm run build    # type-checks and builds; run this before every commit
 ```
 
-There are no tests and no lint script. `npm run build` is the check: it must pass before you commit.
+There are no tests and no lint script. `npm run build` is the check: it must pass before you commit. `.github/workflows/build.yml` runs `npm ci`, `npm run typecheck` and `npm run build` on pull requests and on pushes to branches other than `main`.
 
 ## Deploys: read this first
 
@@ -28,7 +29,7 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 
 | Path | What it holds |
 | --- | --- |
-| `app/(site)/` | Public pages, sharing one layout (nav, newsletter, footer, Inter font) |
+| `app/(site)/` | Public pages, sharing one layout (skip link, nav, footer, Inter font) |
 | `app/(site)/stories/[slug]/page.tsx` | One article page per post, built from `content/posts` at build time |
 | `app/keystatic/` | Keystatic admin UI, with its own root layout (no site chrome) |
 | `app/api/keystatic/` | Keystatic API route, built lazily on first request |
@@ -43,7 +44,9 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 ## Current state and gotchas
 
 - **Posts live only in `content/posts/`.** The cards, the story index and each `/stories/<slug>` page are built from those files, so editing a file (by hand, on github.com or in an editor) changes the site on the next deploy. Posts with `draft: true` (the Draft box in Keystatic) are left out of every page and the sitemap; new posts start as drafts. Posts are ordered by `publishedDate`; the first paragraph of a body renders as the large lede and each `##` heading appears in "On this page".
-- The home page and the featured block on `/stories` are hand-written design copy that links to specific posts by slug. Each block hides while its post is a draft.
+- The large blocks on the home page and `/stories` come from posts with `featured: true` (the Featured box in Keystatic), newest first by `publishedDate` (`featuredStories` in `lib/stories.ts`). Home uses the first two (dark block, then light); `/stories` uses the first. The blurb is `featureText`, else `summary`. The picture is the cover image, else a drawing for the topic, else the block's own drawing (`components/FeatureArt.tsx`). The home hero is still hand-written and links to no post.
+- The newsletter signup (`components/Newsletter.tsx`) is not rendered: it isn't connected to a mailing-list service. Don't add it back or add links that go nowhere (`href="#"`).
+- Keyboard focus: a global `:focus-visible` ring in `app/globals.css` (lime on dark sections). Don't set `outline: none` without a visible replacement.
 - Card art: a post's optional `coverImage` (saved in `public/images/posts/`) wins; otherwise `CARD_ART[slug]`; otherwise a default picture for its topic (`DEFAULT_CARD_ART`).
 - SEO files: `app/sitemap.ts`, `app/robots.ts`, `app/icon.svg`, and `opengraph-image.tsx` in `app/(site)/` and `app/(site)/stories/[slug]/`. `lib/site.ts` gives the site address (Vercel's production domain, or `NEXT_PUBLIC_SITE_URL`).
 - Keystatic is in **GitHub** storage mode: people sign in with GitHub at `/keystatic`, and each save is a commit. Saving on `main` redeploys the live site. It needs the Keystatic GitHub App and 4 env vars (`KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`); without them `/api/keystatic` returns an error but the rest of the site builds and runs. Set `NEXT_PUBLIC_KEYSTATIC_STORAGE=local` in `.env.local` to edit files locally instead.

@@ -1,5 +1,10 @@
 "use client";
 
+// Not shown on the site yet: the form saves nothing until it is connected to a
+// mailing-list service. To bring it back, connect onSubmit to the service, then
+// render <Newsletter /> after {children} in app/(site)/layout.tsx and add a
+// Subscribe link to components/Nav.tsx. See README, "Newsletter".
+
 import { useState, type FormEvent } from "react";
 
 export default function Newsletter() {

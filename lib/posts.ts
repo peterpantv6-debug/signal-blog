@@ -74,6 +74,8 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
         minutes: entry.minutes && entry.minutes > 0 ? entry.minutes : 1,
         publishedDate: entry.publishedDate ?? "",
         coverImage: entry.coverImage ?? null,
+        featured: entry.featured,
+        featureText: entry.featureText || entry.summary,
         body,
         headings,
       };
