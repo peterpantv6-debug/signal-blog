@@ -22,8 +22,8 @@ function FeatureCopy({ story, eyebrow }: { story: Story; eyebrow: string }) {
 }
 
 export default async function HomePage() {
-  // The two large blocks show the two newest published posts with "Featured" ticked
-  // in Keystatic. With fewer featured posts, the empty blocks are left out.
+  // The two large blocks show the two newest published posts, so a new post is featured
+  // as soon as it is published. With fewer posts, the empty blocks are left out.
   const [first, second] = featuredStories(await getAllStories());
 
   return (
@@ -34,9 +34,11 @@ export default async function HomePage() {
             <p className="eyebrow">{"THE FUTURE, EXPLAINED   /   01"}</p>
             <h1>Making sense of a world in beta.</h1>
             <p>Thoughtful stories on technology, creativity, and the ideas shaping how we live next.</p>
-            <div className="meta">
-              <strong>FEATURED ESSAY</strong><i>•</i><span>8 MIN READ</span>
-            </div>
+            {first && (
+              <div className="meta">
+                <strong><Link href={storyHref(first.slug)}>FEATURED ESSAY</Link></strong><i>•</i><span>{`${first.minutes} MIN READ`}</span>
+              </div>
+            )}
             <Link className="btn btn-lime" href="/stories">{"Explore the journal  ↗"}</Link>
           </div>
           <div className="illo"><HomeHeroIllustration /></div>

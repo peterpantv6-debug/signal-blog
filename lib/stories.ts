@@ -13,7 +13,7 @@ export type Story = {
   publishedDate: string;
   /** Path to the cover picture in public/, or null to use the drawn card art. */
   coverImage: string | null;
-  /** Ticked "Featured" in Keystatic: shown in the large blocks on the home and stories pages. */
+  /** The "Featured" box in Keystatic. No longer picks the large blocks: the newest posts do. */
   featured: boolean;
   /** Text for the large featured block; falls back to the summary. */
   featureText: string;
@@ -32,6 +32,9 @@ export const topicLabel = (topic: Topic) => TOPICS.find((t) => t.key === topic)?
 
 export const storyHref = (slug: string) => `/stories/${slug}`;
 
-/** Featured posts, newest first. The home page uses the first two, the stories page the first one. */
+/**
+ * Posts for the large featured blocks: every published post, newest first, so the newest post
+ * is always the featured story. The home page uses the first two, the stories page the first one.
+ */
 export const featuredStories = (stories: Story[]) =>
-  stories.filter((s) => s.featured).sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.slug.localeCompare(b.slug));
+  [...stories].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.slug.localeCompare(b.slug));
