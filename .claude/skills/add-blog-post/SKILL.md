@@ -16,6 +16,7 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
    ```
    ---
    title: <Title, ending with a period like the others>
+   draft: <true to keep it hidden, false to publish>
    summary: <one line shown on cards>
    category: <UPPERCASE label, e.g. PERSPECTIVES>
    topic: <ai | digital | creativity>
@@ -27,7 +28,9 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
 
    Estimate `minutes` as word count / 230, rounded up, at least 1.
 
-3. **Illustration.** Cards look up art by slug in `CARD_ART` in `components/Illustrations.tsx`. A new slug has no art, so the card shows an empty frame. Either reuse an existing illustration for that slug or tell the person the card needs one, and ask which they want.
+   Leave out `coverImage`. It's set when the person uploads a cover in Keystatic, which saves the file under `public/images/posts/`.
+
+3. **Picture.** A cover image wins if there is one. Otherwise the card uses `CARD_ART[slug]` in `components/Illustrations.tsx`, and a new slug falls back to the default picture for its topic, so nothing is blank. Ask the person if they'd like a cover or drawn art of its own.
 
 4. **A new topic** must be added to the `Topic` type and `TOPICS` in `lib/stories.ts` and to the `topic` select in `keystatic.config.ts`.
 

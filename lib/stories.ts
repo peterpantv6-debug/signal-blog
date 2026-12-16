@@ -11,6 +11,8 @@ export type Story = {
   title: string;
   summary: string;
   publishedDate: string;
+  /** Path to the cover picture in public/, or null to use the drawn card art. */
+  coverImage: string | null;
 };
 
 // Topic tags are not in the Figma file; they were assigned so the filters do something.
