@@ -22,9 +22,14 @@ export default config({
       path: "content/posts/*",
       format: { contentField: "content" },
       entryLayout: "content",
-      columns: ["category", "minutes"],
+      columns: ["draft", "category", "publishedDate"],
       schema: {
         title: fields.slug({ name: { label: "Title" } }),
+        draft: fields.checkbox({
+          label: "Draft",
+          description: "Hidden from the live site while ticked. Untick it to publish.",
+          defaultValue: true,
+        }),
         summary: fields.text({ label: "Summary", description: "One line shown on story cards", multiline: true }),
         category: fields.text({ label: "Category", defaultValue: "PERSPECTIVES" }),
         topic: fields.select({
@@ -38,6 +43,12 @@ export default config({
         }),
         minutes: fields.integer({ label: "Reading time (minutes)", defaultValue: 5 }),
         publishedDate: fields.date({ label: "Published date" }),
+        coverImage: fields.image({
+          label: "Cover image",
+          description: "Optional. Shown on the story card and at the top of the post. Wide pictures work best (about 2:1).",
+          directory: "public/images/posts",
+          publicPath: "/images/posts/",
+        }),
         content: fields.markdoc({ label: "Content" }),
       },
     }),

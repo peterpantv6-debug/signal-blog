@@ -195,6 +195,38 @@ const CARD_ART: Record<string, ReactNode> = {
   ),
 };
 
-export function CardIllustration({ slug }: { slug: string }) {
-  return <Svg w={408} h={210}>{CARD_ART[slug]}</Svg>;
+// Used for any post without its own art above (for example a new post made in
+// Keystatic with no cover image), picked by topic so the cards still vary.
+const DEFAULT_CARD_ART: Record<string, ReactNode> = {
+  ai: (
+    <>
+      <R x={0} y={0} w={408} h={210} fill="#343941" />
+      <C x={129} y={30} d={150} stroke="#81878a" />
+      <C x={154} y={55} d={100} fill={LIME} />
+      <C x={184} y={85} d={40} fill={DARK} />
+      <R x={40} y={171} w={60} h={5} fill={LIME} r={2.5} />
+    </>
+  ),
+  digital: (
+    <>
+      <R x={0} y={0} w={408} h={210} fill="#d8e3d4" />
+      <C x={40} y={30} d={110} fill={LILAC} />
+      <R x={120} y={40} w={220} h={130} fill={PAPER} r={8} />
+      <R x={136} y={58} w={188} h={70} fill={LIME} r={4} />
+      <R x={136} y={142} w={100} h={5} fill="#a7b1a4" r={2.5} />
+    </>
+  ),
+  creativity: (
+    <>
+      <R x={0} y={0} w={408} h={210} fill={LILAC} />
+      <C x={234} y={20} d={170} fill={LIME} />
+      <R x={60} y={50} w={140} h={110} fill={DARK} r={8} />
+      <C x={100} y={75} d={60} fill={LILAC} />
+      <R x={40} y={180} w={90} h={5} fill="#77728e" r={2.5} />
+    </>
+  ),
+};
+
+export function CardIllustration({ slug, topic }: { slug: string; topic?: string }) {
+  return <Svg w={408} h={210}>{CARD_ART[slug] ?? DEFAULT_CARD_ART[topic ?? ""] ?? DEFAULT_CARD_ART.ai}</Svg>;
 }

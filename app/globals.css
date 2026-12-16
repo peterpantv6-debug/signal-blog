@@ -57,6 +57,7 @@ img, svg { display: block; max-width: 100%; }
 /* Illustrations */
 .illo { border-radius: 8px; overflow: hidden; flex-shrink: 0; }
 .illo svg { width: 100%; height: auto; }
+.illo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Story cards */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
@@ -148,6 +149,7 @@ img, svg { display: block; max-width: 100%; }
 .article-head .dek { font-size: 20px; line-height: 31px; color: var(--muted); max-width: 920px; }
 .article-art .wrap { padding-bottom: 72px; }
 .article-art .illo { width: 100%; }
+.article-art .illo img { aspect-ratio: 1296 / 440; }
 
 .article-body .wrap { display: flex; align-items: flex-start; gap: 70px; padding: 0 120px 100px; }
 .toc { position: sticky; top: 24px; width: 160px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; white-space: nowrap; }

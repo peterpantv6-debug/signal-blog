@@ -44,9 +44,13 @@ const markdocConfig: Config = {
   },
 };
 
-/** All posts, oldest first. Cached per request and per build worker. */
+/**
+ * All published posts, oldest first. Posts with "Draft" ticked in Keystatic
+ * (draft: true in the file) are left out everywhere: cards, pages and the sitemap.
+ * Cached per request and per build worker.
+ */
 export const getAllPosts = cache(async (): Promise<Post[]> => {
-  const entries = await reader.collections.posts.all();
+  const entries = (await reader.collections.posts.all()).filter(({ entry }) => !entry.draft);
   const posts = await Promise.all(
     entries.map(async ({ slug, entry }): Promise<Post> => {
       const { node } = await entry.content();
@@ -69,6 +73,7 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
         topic: entry.topic as Topic,
         minutes: entry.minutes && entry.minutes > 0 ? entry.minutes : 1,
         publishedDate: entry.publishedDate ?? "",
+        coverImage: entry.coverImage ?? null,
         body,
         headings,
       };

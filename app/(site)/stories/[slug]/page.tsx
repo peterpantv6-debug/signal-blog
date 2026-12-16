@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleToc from "@/components/ArticleToc";
@@ -6,7 +7,8 @@ import CopyLinkButton from "@/components/CopyLinkButton";
 import { ArticleHeroIllustration } from "@/components/Illustrations";
 import StoryCard from "@/components/StoryCard";
 import { getAllPosts, renderBody } from "@/lib/posts";
-import { topicLabel } from "@/lib/stories";
+import { SITE_NAME } from "@/lib/site";
+import { storyHref, topicLabel } from "@/lib/stories";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +23,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = (await getAllPosts()).find((p) => p.slug === slug);
   if (!post) return {};
-  return { title: post.title.replace(/[.]$/, ""), description: post.summary };
+  const title = post.title.replace(/[.]$/, "");
+  return {
+    title,
+    description: post.summary,
+    alternates: { canonical: storyHref(post.slug) },
+    // A page's openGraph replaces the layout's, so siteName and locale are repeated here.
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      locale: "en_US",
+      title,
+      description: post.summary,
+      url: storyHref(post.slug),
+      publishedTime: post.publishedDate || undefined,
+      section: post.category,
+    },
+  };
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -51,7 +69,13 @@ export default async function ArticlePage({ params }: Props) {
 
         <section className="article-art">
           <div className="wrap">
-            <div className="illo"><ArticleHeroIllustration /></div>
+            <div className="illo">
+              {post.coverImage ? (
+                <Image src={post.coverImage} alt="" width={2592} height={880} sizes="(max-width: 1360px) 100vw, 1296px" priority />
+              ) : (
+                <ArticleHeroIllustration />
+              )}
+            </div>
           </div>
         </section>
 

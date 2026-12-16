@@ -26,13 +26,20 @@ npm run build && npm start   # production
 - `components/StoryGrid.tsx`: topic filters (client component).
 - `components/ArticleToc.tsx`, `CopyLinkButton.tsx`, `Newsletter.tsx`: small client components.
 - `content/posts/*.mdoc`: the posts. Each file's name is its URL slug; frontmatter holds the card details and the body is Markdown.
-- `lib/posts.ts`: reads and renders the posts at build time. `lib/stories.ts`: the story type and topic list. Topic tags for the filters were assigned by hand because the design doesn't define them.
+- `lib/posts.ts`: reads and renders the published posts at build time (drafts are left out). `lib/stories.ts`: the story type and topic list. Topic tags for the filters were assigned by hand because the design doesn't define them.
+
+- `app/sitemap.ts`, `app/robots.ts`, `app/icon.svg` and the `opengraph-image.tsx` files: the sitemap, robots.txt, favicon and link preview pictures. `lib/site.ts` holds the site's address and name.
 
 The newsletter form only shows a thank-you message. Hook it up to your mailing-list provider in `components/Newsletter.tsx`.
 
 ## Editing posts
 
 Posts are edited in Keystatic at `/keystatic` (for example `https://signal-blog.vercel.app/keystatic`). You sign in with GitHub, and each save is a commit to this repo. A save on `main` redeploys the live site in a minute or two.
+
+### Drafts and cover images
+
+- **Draft:** a ticked Draft box keeps a post off the live site: no card, no page, not in the sitemap. New posts start as drafts, so untick Draft when a post is ready to publish.
+- **Cover image:** optional. It shows on the post's card and at the top of the post, and is saved in `public/images/posts/`. Without one, the card uses its drawn illustration, or a default picture for the post's topic.
 
 ### One-time setup: the Keystatic GitHub App
 
