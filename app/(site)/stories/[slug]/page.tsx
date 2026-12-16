@@ -5,7 +5,7 @@ import ArticleToc from "@/components/ArticleToc";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import { ArticleHeroIllustration } from "@/components/Illustrations";
 import StoryCard from "@/components/StoryCard";
-import { getAllPosts, getPost, renderBody } from "@/lib/posts";
+import { getAllPosts, renderBody } from "@/lib/posts";
 import { topicLabel } from "@/lib/stories";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -13,19 +13,20 @@ type Props = { params: Promise<{ slug: string }> };
 // Every post is built ahead of time from content/posts; unknown slugs are a 404.
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getAllPosts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const { slug } = await params;
+  const post = (await getAllPosts()).find((p) => p.slug === slug);
   if (!post) return {};
   return { title: post.title.replace(/[.]$/, ""), description: post.summary };
 }
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
-  const posts = getAllPosts();
+  const posts = await getAllPosts();
   const index = posts.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const post = posts[index];

@@ -7,7 +7,7 @@ import { storyHref } from "@/lib/stories";
 
 export const metadata: Metadata = { title: "All stories" };
 
-export default function StoriesPage() {
+export default async function StoriesPage() {
   return (
     <>
       <section className="index-head">
@@ -33,7 +33,7 @@ export default function StoriesPage() {
 
       <section className="latest" id="latest">
         <div className="wrap">
-          <StoryGrid stories={getAllStories()} />
+          <StoryGrid stories={await getAllStories()} />
         </div>
       </section>
     </>

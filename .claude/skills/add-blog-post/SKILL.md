@@ -5,7 +5,7 @@ description: Add or edit a Signal blog post. Use when asked to write, add, publi
 
 # Add a blog post to Signal
 
-Posts live in one place: `content/posts/`. The site builds the cards and each `/stories/<slug>` page from those files.
+Posts live in one place: `content/posts/`. The site builds the cards and each `/stories/<slug>` page from those files. The person usually edits posts themselves in Keystatic at `/keystatic`; use this skill when they ask you to write or add one in code.
 
 ## Steps
 
@@ -29,7 +29,7 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
 
 3. **Illustration.** Cards look up art by slug in `CARD_ART` in `components/Illustrations.tsx`. A new slug has no art, so the card shows an empty frame. Either reuse an existing illustration for that slug or tell the person the card needs one, and ask which they want.
 
-4. **A new topic** must be added to the `Topic` type and `TOPICS` in `lib/stories.ts`, `TOPIC_KEYS` in `lib/posts.ts` and the `topic` select in `keystatic.config.ts`.
+4. **A new topic** must be added to the `Topic` type and `TOPICS` in `lib/stories.ts` and to the `topic` select in `keystatic.config.ts`.
 
 5. **Check it.** Run `npm run build`. Then run `npm run dev` and look at `/stories`, the topic filter for the post's topic, and `/stories/<slug>`.
 
