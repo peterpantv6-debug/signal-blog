@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { STORIES, TOPICS, type Topic } from "@/lib/stories";
+import { TOPICS, type Story, type Topic } from "@/lib/stories";
 import StoryCard from "./StoryCard";
 
-export default function StoryGrid() {
+export default function StoryGrid({ stories }: { stories: Story[] }) {
   const [filter, setFilter] = useState<Topic | "all">("all");
-  const shown = STORIES.filter((s) => filter === "all" || s.topic === filter);
+  const shown = stories.filter((s) => filter === "all" || s.topic === filter);
   const label = filter === "all" ? "ALL STORIES" : TOPICS.find((t) => t.key === filter)!.label.toUpperCase();
 
   return (
@@ -24,7 +24,7 @@ export default function StoryGrid() {
       </div>
       <div className="cards">
         {shown.map((s) => (
-          <StoryCard key={s.id} story={s} />
+          <StoryCard key={s.slug} story={s} />
         ))}
       </div>
     </>

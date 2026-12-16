@@ -1,20 +1,21 @@
 import Link from "next/link";
-import { ARTICLE_HREF, type Story } from "@/lib/stories";
+import { storyHref, type Story } from "@/lib/stories";
 import { CardIllustration } from "./Illustrations";
 
 export default function StoryCard({ story }: { story: Story }) {
+  const href = storyHref(story.slug);
   return (
     <article className="card">
-      <Link className="illo" href={ARTICLE_HREF} aria-hidden tabIndex={-1}>
-        <CardIllustration id={story.id} />
+      <Link className="illo" href={href} aria-hidden tabIndex={-1}>
+        <CardIllustration slug={story.slug} />
       </Link>
       <div className="card-body">
         <p className="eyebrow">{`${story.category}   /   ${story.minutes} MIN READ`}</p>
         <h3>
-          <Link href={ARTICLE_HREF}>{story.title}</Link>
+          <Link href={href}>{story.title}</Link>
         </h3>
         <p>{story.summary}</p>
-        <Link className="arrow-link" href={ARTICLE_HREF}>{"Read story  ↗"}</Link>
+        <Link className="arrow-link" href={href}>{"Read story  ↗"}</Link>
       </div>
     </article>
   );

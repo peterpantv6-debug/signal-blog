@@ -1,11 +1,19 @@
 import { config, collection, fields } from "@keystatic/core";
 
-// Local mode: edits are written straight to files in this repo (for `npm run dev`).
-// For editing on the live Vercel site, switch to
-//   storage: { kind: "github", repo: "peterpantv6-debug/signal-blog" }
-// which signs you in with GitHub and commits each save.
+// GitHub mode: you sign in with GitHub at /keystatic, and each save is a commit
+// to the repo. A commit to main redeploys the live site. This needs the Keystatic
+// GitHub App and its 4 environment variables (see README, "Editing posts").
+//
+// To edit files on your own computer without GitHub, put
+//   NEXT_PUBLIC_KEYSTATIC_STORAGE=local
+// in .env.local and run `npm run dev`. Saves then write straight to content/posts.
+const storage =
+  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === "local"
+    ? ({ kind: "local" } as const)
+    : ({ kind: "github", repo: "peterpantv6-debug/signal-blog" } as const);
+
 export default config({
-  storage: { kind: "local" },
+  storage,
   ui: { brand: { name: "Signal" } },
   collections: {
     posts: collection({

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AiIllustration } from "@/components/Illustrations";
 import StoryGrid from "@/components/StoryGrid";
-import { ARTICLE_HREF } from "@/lib/stories";
+import { getAllStories } from "@/lib/posts";
+import { storyHref } from "@/lib/stories";
 
 export const metadata: Metadata = { title: "All stories" };
 
-export default function StoriesPage() {
+export default async function StoriesPage() {
   return (
     <>
       <section className="index-head">
@@ -25,14 +26,14 @@ export default function StoriesPage() {
             <h2>The human side of artificial intelligence.</h2>
             <p>Beyond the hype and the headlines, what does it mean to build, create, and think alongside AI?</p>
             <div className="meta"><span>6 MIN READ</span></div>
-            <Link className="btn btn-lime" href={ARTICLE_HREF}>{"Read the story  ↗"}</Link>
+            <Link className="btn btn-lime" href={storyHref("human-side-of-ai")}>{"Read the story  ↗"}</Link>
           </div>
         </div>
       </section>
 
       <section className="latest" id="latest">
         <div className="wrap">
-          <StoryGrid />
+          <StoryGrid stories={await getAllStories()} />
         </div>
       </section>
     </>

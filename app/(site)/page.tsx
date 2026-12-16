@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AiIllustration, FutureIllustration, HomeHeroIllustration } from "@/components/Illustrations";
-import { ARTICLE_HREF } from "@/lib/stories";
+import { storyHref } from "@/lib/stories";
 
 export default function HomePage() {
   return (
@@ -30,7 +30,7 @@ export default function HomePage() {
             <div className="meta">
               <strong>PERSPECTIVES</strong><i>•</i><span>6 MIN READ</span>
             </div>
-            <Link className="arrow-link" href={ARTICLE_HREF}>{"Read the story  ↗"}</Link>
+            <Link className="arrow-link" href={storyHref("human-side-of-ai")}>{"Read the story  ↗"}</Link>
           </div>
         </div>
       </section>
@@ -44,7 +44,7 @@ export default function HomePage() {
             <div className="meta">
               <strong>DIGITAL LIFE</strong><i>•</i><span>5 MIN READ</span>
             </div>
-            <Link className="arrow-link" href={ARTICLE_HREF}>{"Read the story  ↗"}</Link>
+            <Link className="arrow-link" href={storyHref("thoughtful-digital-future")}>{"Read the story  ↗"}</Link>
           </div>
           <div className="illo"><FutureIllustration /></div>
         </div>

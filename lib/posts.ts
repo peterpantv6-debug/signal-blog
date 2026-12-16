@@ -1,0 +1,87 @@
+// Reads blog posts from content/posts at build time, through Keystatic's reader.
+// Server only: it uses the file system.
+//
+// Each post is a Markdoc (.mdoc) file whose name is the URL slug, with frontmatter
+// on top and the body below. Saving a post in Keystatic (or editing the file on
+// github.com) changes the site on the next deploy.
+import React, { cache } from "react";
+import Markdoc, { Tag, type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
+import { createReader } from "@keystatic/core/reader";
+import keystaticConfig from "../keystatic.config";
+import type { Story, Topic } from "./stories";
+
+const reader = createReader(process.cwd(), keystaticConfig);
+
+export type Post = Story & {
+  /** Markdoc render tree of the body, without the outer <article>. */
+  body: RenderableTreeNode[];
+  /** The post's level-2 headings, for the "On this page" list. */
+  headings: { id: string; label: string }[];
+};
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const textOf = (node: RenderableTreeNode): string =>
+  typeof node === "string" ? node : Tag.isTag(node) ? node.children.map(textOf).join("") : "";
+
+const markdocConfig: Config = {
+  nodes: {
+    heading: {
+      children: ["inline"],
+      attributes: { level: { type: Number, required: true } },
+      transform(node: Node, config: Config) {
+        const children = node.transformChildren(config);
+        const level = node.attributes.level as number;
+        return new Tag(`h${level}`, { id: slugify(children.map(textOf).join("")) }, children);
+      },
+    },
+  },
+};
+
+/** All posts, oldest first. Cached per request and per build worker. */
+export const getAllPosts = cache(async (): Promise<Post[]> => {
+  const entries = await reader.collections.posts.all();
+  const posts = await Promise.all(
+    entries.map(async ({ slug, entry }): Promise<Post> => {
+      const { node } = await entry.content();
+      const tree = Markdoc.transform(node as unknown as Node, markdocConfig);
+      const body = Tag.isTag(tree) ? tree.children : [tree];
+
+      // The first paragraph is the large lede, as in the design.
+      const first = body.find((n) => Tag.isTag(n) && n.name === "p");
+      if (Tag.isTag(first)) first.attributes.className = "lede";
+
+      const headings = body
+        .filter((n): n is Tag => Tag.isTag(n) && n.name === "h2")
+        .map((n) => ({ id: String(n.attributes.id), label: textOf(n) }));
+
+      return {
+        slug,
+        title: entry.title || slug,
+        summary: entry.summary,
+        category: (entry.category || "PERSPECTIVES").toUpperCase(),
+        topic: entry.topic as Topic,
+        minutes: entry.minutes && entry.minutes > 0 ? entry.minutes : 1,
+        publishedDate: entry.publishedDate ?? "",
+        body,
+        headings,
+      };
+    }),
+  );
+  return posts.sort((a, b) => a.publishedDate.localeCompare(b.publishedDate) || a.slug.localeCompare(b.slug));
+});
+
+/** Card data only, without the body, so it can be passed to client components. */
+export async function getAllStories(): Promise<Story[]> {
+  return (await getAllPosts()).map(({ body: _body, headings: _headings, ...story }) => story);
+}
+
+export function renderBody(post: Post) {
+  return Markdoc.renderers.react(post.body, React);
+}

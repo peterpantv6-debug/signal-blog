@@ -16,7 +16,7 @@ npm run build && npm start   # production
 | --- | --- |
 | `/` | Signal / technology journal |
 | `/stories` | Signal / story index |
-| `/stories/human-side-of-ai` | Signal / article detail |
+| `/stories/<slug>` | Signal / article detail, one page per post in `content/posts` |
 
 ## Structure
 
@@ -25,9 +25,27 @@ npm run build && npm start   # production
 - `components/Illustrations.tsx`: the editorial illustrations, redrawn as SVG from the Figma layers.
 - `components/StoryGrid.tsx`: topic filters (client component).
 - `components/ArticleToc.tsx`, `CopyLinkButton.tsx`, `Newsletter.tsx`: small client components.
-- `lib/stories.ts`: story data. Topic tags for the filters were assigned by hand because the design doesn't define them.
+- `content/posts/*.mdoc`: the posts. Each file's name is its URL slug; frontmatter holds the card details and the body is Markdown.
+- `lib/posts.ts`: reads and renders the posts at build time. `lib/stories.ts`: the story type and topic list. Topic tags for the filters were assigned by hand because the design doesn't define them.
 
 The newsletter form only shows a thank-you message. Hook it up to your mailing-list provider in `components/Newsletter.tsx`.
+
+## Editing posts
+
+Posts are edited in Keystatic at `/keystatic` (for example `https://signal-blog.vercel.app/keystatic`). You sign in with GitHub, and each save is a commit to this repo. A save on `main` redeploys the live site in a minute or two.
+
+### One-time setup: the Keystatic GitHub App
+
+Keystatic needs a GitHub App to sign you in and commit for you. Create it once:
+
+1. On your computer, check out this repo, run `npm install`, then `npm run dev`.
+2. Open http://127.0.0.1:3000/keystatic and start the GitHub setup. Enter `https://signal-blog.vercel.app` as the deployed app URL, leave the organization blank, click **Create GitHub App** and confirm on GitHub.
+3. Install the app on the **signal-blog** repository when GitHub asks. Keystatic saves 4 keys to a `.env` file, which git ignores.
+4. In Vercel, open signal-blog, then Settings, then Environment Variables. Add the 4 values from `.env` for Production and Preview, then redeploy.
+
+Never commit `.env` or paste its keys into chat or an issue.
+
+To edit without GitHub on your own computer, put `NEXT_PUBLIC_KEYSTATIC_STORAGE=local` in `.env.local` and run `npm run dev`. Saves then write straight into `content/posts/`.
 
 ## Working with AI coding agents
 
@@ -41,11 +59,11 @@ The repo includes instruction files that coding agents read automatically:
 
 Current skills:
 
-- `add-blog-post`: adds a post in both places it currently lives (`content/posts/*.mdoc` and `lib/stories.ts`) and ships it on a branch.
+- `add-blog-post`: adds a post to `content/posts/` and ships it on a branch.
 
 Personal, uncommitted settings go in `.claude/settings.local.json` or `CLAUDE.local.md`. Both are in `.gitignore`.
 
-When the project changes (for example, once pages read from Keystatic), update `AGENTS.md` and the skill so agents don't follow stale steps.
+When the project changes, update `AGENTS.md` and the skill so agents don't follow stale steps.
 
 ## Deploy
 
