@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { storyHref, type Story } from "@/lib/stories";
+import { formatDate, storyHref, type Story } from "@/lib/stories";
 import { CardIllustration } from "./Illustrations";
 
 export default function StoryCard({ story }: { story: Story }) {
@@ -15,7 +15,16 @@ export default function StoryCard({ story }: { story: Story }) {
         )}
       </Link>
       <div className="card-body">
-        <p className="eyebrow">{`${story.category}   /   ${story.minutes} MIN READ`}</p>
+        <p className="eyebrow">
+          {`${story.category}   /   `}
+          {formatDate(story.publishedDate) && (
+            <>
+              <time dateTime={story.publishedDate}>{formatDate(story.publishedDate)}</time>
+              {"   /   "}
+            </>
+          )}
+          {`${story.minutes} MIN READ`}
+        </p>
         <h3>
           <Link href={href}>{story.title}</Link>
         </h3>

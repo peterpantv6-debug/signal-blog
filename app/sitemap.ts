@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/stories`, changeFrequency: "weekly", priority: 0.8 },
     ...stories.map((s) => ({
       url: `${SITE_URL}${storyHref(s.slug)}`,
-      lastModified: s.publishedDate || undefined,
+      lastModified: s.updatedDate || s.publishedDate || undefined,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

@@ -3,11 +3,12 @@ import Link from "next/link";
 import FeatureArt from "@/components/FeatureArt";
 import StoryGrid from "@/components/StoryGrid";
 import { getAllStories } from "@/lib/posts";
-import { featuredStories, storyHref } from "@/lib/stories";
+import { featuredStories, formatDate, storyHref } from "@/lib/stories";
 
 export const metadata: Metadata = { title: "All stories", alternates: { canonical: "/stories" } };
 
 export default async function StoriesPage() {
+  // Newest first, by published date.
   const stories = await getAllStories();
   // The newest published post is always the featured story.
   const [featured] = featuredStories(stories);
@@ -30,7 +31,14 @@ export default async function StoriesPage() {
               <p className="eyebrow">{`FEATURED STORY   /   ${featured.category}`}</p>
               <h2>{featured.title}</h2>
               <p>{featured.featureText}</p>
-              <div className="meta"><span>{`${featured.minutes} MIN READ`}</span></div>
+              <div className="meta">
+                {formatDate(featured.publishedDate) && (
+                  <>
+                    <span><time dateTime={featured.publishedDate}>{formatDate(featured.publishedDate)}</time></span><i>•</i>
+                  </>
+                )}
+                <span>{`${featured.minutes} MIN READ`}</span>
+              </div>
               <Link className="btn btn-lime" href={storyHref(featured.slug)}>{"Read the story  ↗"}</Link>
             </div>
           </div>

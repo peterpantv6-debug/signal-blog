@@ -30,7 +30,7 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 | Path | What it holds |
 | --- | --- |
 | `app/(site)/` | Public pages, sharing one layout (skip link, nav, footer, Inter font) |
-| `app/(site)/stories/[slug]/page.tsx` | One article page per post, built from `content/posts` at build time |
+| `app/(site)/stories/[slug]/page.tsx` | One article page per post, built from `content/posts` at build time, with `BlogPosting` JSON-LD |
 | `app/keystatic/` | Keystatic admin UI, with its own root layout (no site chrome) |
 | `app/api/keystatic/` | Keystatic API route, built lazily on first request |
 | `app/globals.css` | All styles. Plain CSS, no Tailwind, no CSS modules |
@@ -43,15 +43,15 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 
 ## Current state and gotchas
 
-- **Posts live only in `content/posts/`.** The cards, the story index and each `/stories/<slug>` page are built from those files, so editing a file (by hand, on github.com or in an editor) changes the site on the next deploy. Posts with `draft: true` (the Draft box in Keystatic) are left out of every page and the sitemap; new posts start as drafts. Posts are ordered by `publishedDate`; the first paragraph of a body renders as the large lede and each `##` heading appears in "On this page".
-- The large blocks on the home page and `/stories` come from posts with `featured: true` (the Featured box in Keystatic), newest first by `publishedDate` (`featuredStories` in `lib/stories.ts`). Home uses the first two (dark block, then light); `/stories` uses the first. The blurb is `featureText`, else `summary`. The picture is the cover image, else a drawing for the topic, else the block's own drawing (`components/FeatureArt.tsx`). The home hero is still hand-written and links to no post.
+- **Posts live only in `content/posts/`.** The cards, the story index and each `/stories/<slug>` page are built from those files, so editing a file (by hand, on github.com or in an editor) changes the site on the next deploy. Posts with `draft: true` (the Draft box in Keystatic) are left out of every page and the sitemap; new posts start as drafts. Posts are listed newest first by `publishedDate`, and that date shows on cards, the featured blocks and the article (`formatDate` in `lib/stories.ts`, e.g. "DEC 18, 2026", parsed as plain text so there are no time-zone shifts). An optional `updatedDate` later than `publishedDate` shows as "UPDATED …" on the article and feeds the sitemap and JSON-LD. The first paragraph of a body renders as the large lede and each `##` heading appears in "On this page".
+- The large blocks on the home page and `/stories` show the newest published posts by `publishedDate` (`featuredStories` in `lib/stories.ts`); the Featured box in Keystatic is no longer used. Home uses the first two (dark block, then light); `/stories` uses the first. The blurb is `featureText`, else `summary`. The picture is the cover image, else a drawing for the topic, else the block's own drawing (`components/FeatureArt.tsx`). The home hero's copy is hand-written; its "FEATURED ESSAY" link goes to the newest post.
 - The newsletter signup (`components/Newsletter.tsx`) is not rendered: it isn't connected to a mailing-list service. Don't add it back or add links that go nowhere (`href="#"`).
 - Keyboard focus: a global `:focus-visible` ring in `app/globals.css` (lime on dark sections). Don't set `outline: none` without a visible replacement.
 - Card art: a post's optional `coverImage` (saved in `public/images/posts/`) wins; otherwise `CARD_ART[slug]`; otherwise a default picture for its topic (`DEFAULT_CARD_ART`).
 - SEO files: `app/sitemap.ts`, `app/robots.ts`, `app/icon.svg`, and `opengraph-image.tsx` in `app/(site)/` and `app/(site)/stories/[slug]/`. `lib/site.ts` gives the site address (Vercel's production domain, or `NEXT_PUBLIC_SITE_URL`).
 - Keystatic is in **GitHub** storage mode: people sign in with GitHub at `/keystatic`, and each save is a commit. Saving on `main` redeploys the live site. It needs the Keystatic GitHub App and 4 env vars (`KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`); without them `/api/keystatic` returns an error but the rest of the site builds and runs. Set `NEXT_PUBLIC_KEYSTATIC_STORAGE=local` in `.env.local` to edit files locally instead.
 - `next.config.ts` allows `127.0.0.1` as a dev origin for Keystatic's GitHub sign-in. Leave it.
-- Topic tags (`ai`, `digital`, `creativity`) aren't in the Figma file. They're defined in `lib/stories.ts` (`Topic`, `TOPICS`) and `keystatic.config.ts`; keep the two in sync.
+- Topic tags (`ai`, `digital`, `creativity`) aren't in the Figma file. They're defined once in `lib/stories.ts` (`Topic`, `TOPICS`); `keystatic.config.ts` builds its topic select from `TOPIC_OPTIONS`.
 
 ## Code style
 

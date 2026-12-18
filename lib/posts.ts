@@ -45,7 +45,7 @@ const markdocConfig: Config = {
 };
 
 /**
- * All published posts, oldest first. Posts with "Draft" ticked in Keystatic
+ * All published posts, newest first by published date. Posts with "Draft" ticked in Keystatic
  * (draft: true in the file) are left out everywhere: cards, pages and the sitemap.
  * Cached per request and per build worker.
  */
@@ -73,6 +73,7 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
         topic: entry.topic as Topic,
         minutes: entry.minutes && entry.minutes > 0 ? entry.minutes : 1,
         publishedDate: entry.publishedDate ?? "",
+        updatedDate: entry.updatedDate ?? "",
         coverImage: entry.coverImage ?? null,
         featured: entry.featured,
         featureText: entry.featureText || entry.summary,
@@ -81,7 +82,7 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
       };
     }),
   );
-  return posts.sort((a, b) => a.publishedDate.localeCompare(b.publishedDate) || a.slug.localeCompare(b.slug));
+  return posts.sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.slug.localeCompare(b.slug));
 });
 
 /** Card data only, without the body, so it can be passed to client components. */

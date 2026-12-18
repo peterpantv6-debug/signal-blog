@@ -1,4 +1,5 @@
 import { config, collection, fields } from "@keystatic/core";
+import { TOPIC_OPTIONS } from "./lib/stories";
 
 // GitHub mode: you sign in with GitHub at /keystatic, and each save is a commit
 // to the repo. A commit to main redeploys the live site. This needs the Keystatic
@@ -45,15 +46,19 @@ export default config({
         category: fields.text({ label: "Category", defaultValue: "PERSPECTIVES" }),
         topic: fields.select({
           label: "Topic",
-          options: [
-            { label: "Artificial intelligence", value: "ai" },
-            { label: "Digital life", value: "digital" },
-            { label: "Creativity", value: "creativity" },
-          ],
+          // The topics come from TOPICS in lib/stories.ts.
+          options: TOPIC_OPTIONS,
           defaultValue: "ai",
         }),
         minutes: fields.integer({ label: "Reading time (minutes)", defaultValue: 5 }),
-        publishedDate: fields.date({ label: "Published date" }),
+        publishedDate: fields.date({
+          label: "Published date",
+          description: "Shown on the post and its card. Stories are listed newest first by this date.",
+        }),
+        updatedDate: fields.date({
+          label: "Updated date",
+          description: "Optional. Set it when you revise a published post; the post then shows \"Updated\" with this date.",
+        }),
         coverImage: fields.image({
           label: "Cover image",
           description: "Optional. Shown on the story card and at the top of the post. Wide pictures work best (about 2:1).",

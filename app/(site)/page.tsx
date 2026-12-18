@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import FeatureArt from "@/components/FeatureArt";
 import { HomeHeroIllustration } from "@/components/Illustrations";
 import { getAllStories } from "@/lib/posts";
-import { featuredStories, storyHref, type Story } from "@/lib/stories";
+import { featuredStories, formatDate, storyHref, type Story } from "@/lib/stories";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -14,7 +14,13 @@ function FeatureCopy({ story, eyebrow }: { story: Story; eyebrow: string }) {
       <h2>{story.title}</h2>
       <p>{story.featureText}</p>
       <div className="meta">
-        <strong>{story.category}</strong><i>•</i><span>{`${story.minutes} MIN READ`}</span>
+        <strong>{story.category}</strong><i>•</i>
+        {formatDate(story.publishedDate) && (
+          <>
+            <span><time dateTime={story.publishedDate}>{formatDate(story.publishedDate)}</time></span><i>•</i>
+          </>
+        )}
+        <span>{`${story.minutes} MIN READ`}</span>
       </div>
       <Link className="arrow-link" href={storyHref(story.slug)}>{"Read the story  ↗"}</Link>
     </div>
