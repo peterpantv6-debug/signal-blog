@@ -1,5 +1,7 @@
 # Signal blog (Next.js)
 
+An experiment in letting AI build and maintain a real blog. Signal is a Next.js site built from a Figma design, with posts edited in Keystatic and AI agents doing most of the coding and upkeep.
+
 A Next.js (App Router, TypeScript) version of the **Simple Blog** Figma design: home, story index and article pages.
 
 ## Run it
