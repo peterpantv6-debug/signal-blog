@@ -17,7 +17,7 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
    ---
    title: <Title, ending with a period like the others>
    draft: <true to keep it hidden, false to publish>
-   featured: <true to show it in the large blocks on the home and stories pages, else false>
+   featured: false
    summary: <one line shown on cards>
    category: <UPPERCASE label, e.g. PERSPECTIVES>
    topic: <ai | digital | creativity>
@@ -33,7 +33,7 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
 
 3. **Picture.** A cover image wins if there is one. Otherwise the card uses `CARD_ART[slug]` in `components/Illustrations.tsx`, and a new slug falls back to the default picture for its topic, so nothing is blank. Ask the person if they'd like a cover or drawn art of its own.
 
-4. **A new topic** must be added to the `Topic` type and `TOPICS` in `lib/stories.ts` and to the `topic` select in `keystatic.config.ts`.
+4. **A new topic** must be added to the `Topic` type and `TOPICS` in `lib/stories.ts`. The `topic` select in `keystatic.config.ts` is built from that list.
 
 5. **Check it.** Run `npm run build`. Then run `npm run dev` and look at `/stories`, the topic filter for the post's topic, and `/stories/<slug>`.
 
@@ -42,5 +42,5 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
 ## Notes
 
 - The first paragraph of the body renders as the large lede, and each `##` heading is listed under "On this page".
-- Posts are ordered by `publishedDate`, oldest first.
-- `featured: true` puts a post in the large blocks: the two newest featured posts on the home page, the newest on `/stories`. An optional `featureText` gives those blocks a longer line than the summary. Only feature a post if the person asks.
+- Posts are listed newest first by `publishedDate`, and the date shows on the card and the post. Add `updatedDate: <YYYY-MM-DD>` only when revising a published post.
+- The newest published posts fill the large blocks automatically (two on the home page, one on `/stories`); `featured` is no longer used. An optional `featureText` gives those blocks a longer line than the summary.
