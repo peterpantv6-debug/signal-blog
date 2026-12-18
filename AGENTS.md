@@ -31,6 +31,7 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 | --- | --- |
 | `app/(site)/` | Public pages, sharing one layout (skip link, nav, footer, Inter font) |
 | `app/(site)/stories/[slug]/page.tsx` | One article page per post, built from `content/posts` at build time, with `BlogPosting` JSON-LD |
+| `app/(site)/not-found.tsx` | The site's 404 page. `app/(site)/[...missing]/` sends every unknown address to it (a plain `app/not-found.tsx` can't, because the site and Keystatic each have their own root layout) |
 | `app/keystatic/` | Keystatic admin UI, with its own root layout (no site chrome) |
 | `app/api/keystatic/` | Keystatic API route, built lazily on first request |
 | `app/globals.css` | All styles. Plain CSS, no Tailwind, no CSS modules |
@@ -51,6 +52,7 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 - SEO files: `app/sitemap.ts`, `app/robots.ts`, `app/icon.svg`, and `opengraph-image.tsx` in `app/(site)/` and `app/(site)/stories/[slug]/`. `lib/site.ts` gives the site address (Vercel's production domain, or `NEXT_PUBLIC_SITE_URL`).
 - Keystatic is in **GitHub** storage mode: people sign in with GitHub at `/keystatic`, and each save is a commit. Saving on `main` redeploys the live site. It needs the Keystatic GitHub App and 4 env vars (`KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`); without them `/api/keystatic` returns an error but the rest of the site builds and runs. Set `NEXT_PUBLIC_KEYSTATIC_STORAGE=local` in `.env.local` to edit files locally instead.
 - `next.config.ts` allows `127.0.0.1` as a dev origin for Keystatic's GitHub sign-in. Leave it.
+- The topic filter on `/stories` is kept in the address (`/stories?topic=ai`), so topics can be linked to and shared (`components/StoryGrid.tsx`). The page is still prebuilt: the server renders every story and the browser applies the topic.
 - Topic tags (`ai`, `digital`, `creativity`) aren't in the Figma file. They're defined once in `lib/stories.ts` (`Topic`, `TOPICS`); `keystatic.config.ts` builds its topic select from `TOPIC_OPTIONS`.
 
 ## Code style

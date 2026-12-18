@@ -136,6 +136,10 @@ main:focus { outline: none; }
 .index-head h1 { font-size: 64px; line-height: 70px; letter-spacing: -2.2px; font-weight: 700; }
 .index-head p { font-size: 18px; line-height: 29px; color: var(--muted); }
 
+/* 404 page: the story index heading, with room below and two ways out */
+.not-found .wrap { padding-bottom: 120px; }
+.not-found-links { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 12px; }
+
 .featured .wrap { display: flex; align-items: center; gap: 64px; padding-bottom: 80px; }
 .featured .illo { width: 588px; border-radius: 8.4px; }
 .featured-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
