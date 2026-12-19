@@ -9,7 +9,7 @@ import ReadingProgress from "@/components/ReadingProgress";
 import { ArticleHeroIllustration } from "@/components/Illustrations";
 import StoryCard from "@/components/StoryCard";
 import { getAllPosts, renderBody } from "@/lib/posts";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { FEED_TYPES, SITE_NAME, SITE_URL } from "@/lib/site";
 import { formatDate, revisedDate, storyHref, topicLabel } from "@/lib/stories";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: post.summary,
-    alternates: { canonical: storyHref(post.slug) },
+    alternates: { canonical: storyHref(post.slug), types: FEED_TYPES },
     // A page's openGraph replaces the layout's, so siteName and locale are repeated here.
     openGraph: {
       type: "article",
