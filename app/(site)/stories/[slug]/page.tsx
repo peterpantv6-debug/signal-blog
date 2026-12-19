@@ -58,7 +58,6 @@ export default async function ArticlePage({ params }: Props) {
   const shareLinks = [
     { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
     { label: "X", href: `https://x.com/intent/post?text=${text}&url=${url}` },
-    { label: "Bluesky", href: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${shareTitle} ${pageUrl}`)}` },
   ];
   const mailto = `mailto:?subject=${text}&body=${encodeURIComponent(`${shareTitle}\n\n${pageUrl}`)}`;
   const published = formatDate(post.publishedDate);
