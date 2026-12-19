@@ -14,8 +14,10 @@ import { formatDate, revisedDate, storyHref, topicLabel } from "@/lib/stories";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Every post is built ahead of time from content/posts; unknown slugs are a 404.
-export const dynamicParams = false;
+// Every live post is built ahead of time from content/posts. Other slugs are rendered on
+// request, so a scheduled post can appear on its day without a deploy; a slug that isn't a
+// live post (unknown, draft or not due yet) is a 404.
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   return (await getAllPosts()).map((p) => ({ slug: p.slug }));

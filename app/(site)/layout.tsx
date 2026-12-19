@@ -5,6 +5,10 @@ import Footer from "@/components/Footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
+// Rebuild every page in the background at most once an hour, so a post scheduled for today
+// (a future publishedDate) appears without a new deploy. See getAllPosts in lib/posts.ts.
+export const revalidate = 3600;
+
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter" });
 
 export const metadata: Metadata = {

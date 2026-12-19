@@ -45,6 +45,7 @@ Posts are edited in Keystatic at `/keystatic` (for example `https://signal-blog.
 
 - **Draft:** a ticked Draft box keeps a post off the live site: no card, no page, not in the sitemap. New posts start as drafts, so untick Draft when a post is ready to publish.
 - **Featured:** the newest published posts fill the large blocks automatically: the home page shows the two newest (the newer one in the dark block), and `/stories` shows the newest one. The Featured box is no longer used. **Feature blurb** is the line under the title in those blocks; the summary is used if it's empty. Drafts are never shown.
+- **Scheduling:** to publish a post later, untick Draft and set **Published date** to a future day. It stays hidden until that day (UTC) and then appears on its own within about an hour, with no new deploy.
 - **Dates:** **Published date** shows on the post, its card and the large blocks (as "DEC 18, 2026"), and stories are listed newest first by it. When you revise a published post, set **Updated date** and the post shows "UPDATED" with that day.
 - **Cover image:** optional. It shows on the post's card and at the top of the post, and is saved in `public/images/posts/`. Without one, the card uses its drawn illustration, or a default picture for the post's topic.
 
