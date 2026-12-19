@@ -21,13 +21,12 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
    summary: <one line shown on cards>
    category: <UPPERCASE label, e.g. PERSPECTIVES>
    topic: <ai | digital | creativity>
-   minutes: <reading time, whole number>
    publishedDate: <YYYY-MM-DD>
    ---
    <body>
    ```
 
-   Estimate `minutes` as word count / 230, rounded up, at least 1.
+   Leave out `minutes`: the reading time is worked out from the word count (230 words a minute). Add `minutes: <whole number>` only if the person wants a different figure. Add `author: <Name>` only when the person names an author; without it the byline is "BY SIGNAL".
 
    Leave out `coverImage`. It's set when the person uploads a cover in Keystatic, which saves the file under `public/images/posts/`.
 
@@ -35,9 +34,11 @@ Posts live in one place: `content/posts/`. The site builds the cards and each `/
 
 4. **A new topic** must be added to the `Topic` type and `TOPICS` in `lib/stories.ts`. The `topic` select in `keystatic.config.ts` is built from that list.
 
-5. **Check it.** Run `npm run build`. Then run `npm run dev` and look at `/stories`, the topic filter for the post's topic, and `/stories/<slug>`.
+5. **Review it** with the `review-post` skill and fix what it finds.
 
-6. **Ship on a branch** (`post/<slug>`) and open a PR so Vercel makes a preview. Don't push to `main` unless the person asks, because it deploys live.
+6. **Check it.** Run `npm run build`. Then run `npm run dev` and look at `/stories`, the topic filter for the post's topic, and `/stories/<slug>`.
+
+7. **Ship on a branch** (`post/<slug>`) and open a PR so Vercel makes a preview. Don't push to `main` unless the person asks, because it deploys live.
 
 ## Notes
 

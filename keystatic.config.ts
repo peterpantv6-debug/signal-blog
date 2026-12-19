@@ -50,7 +50,15 @@ export default config({
           options: TOPIC_OPTIONS,
           defaultValue: "ai",
         }),
-        minutes: fields.integer({ label: "Reading time (minutes)", defaultValue: 5 }),
+        author: fields.text({
+          label: "Author",
+          description: "Optional. Shown as \"BY …\" on the post. Leave empty for \"Signal\".",
+        }),
+        minutes: fields.integer({
+          label: "Reading time (minutes)",
+          description: "Optional. Leave empty and it is worked out from the word count (230 words a minute).",
+          validation: { min: 1 },
+        }),
         publishedDate: fields.date({
           label: "Published date",
           description: "Shown on the post and its card. Stories are listed newest first by this date.",

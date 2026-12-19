@@ -13,6 +13,8 @@ import type { Story, Topic } from "./stories";
 const reader = createReader(process.cwd(), keystaticConfig);
 
 export type Post = Story & {
+  /** The author's name from Keystatic, or "" for the default byline ("Signal"). */
+  author: string;
   /** Markdoc render tree of the body, without the outer <article>. */
   body: RenderableTreeNode[];
   /** The post's level-2 headings, for the "On this page" list. */
@@ -29,6 +31,15 @@ const slugify = (text: string) =>
 
 const textOf = (node: RenderableTreeNode): string =>
   typeof node === "string" ? node : Tag.isTag(node) ? node.children.map(textOf).join("") : "";
+
+/** Words a minute used for the automatic reading time. */
+const WORDS_PER_MINUTE = 230;
+
+/** Reading time from the body's word count, rounded up, at least 1 minute. */
+export function readingMinutes(body: RenderableTreeNode[]): number {
+  const words = body.map((n) => textOf(n)).join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+}
 
 const markdocConfig: Config = {
   nodes: {
@@ -71,10 +82,12 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
         summary: entry.summary,
         category: (entry.category || "PERSPECTIVES").toUpperCase(),
         topic: entry.topic as Topic,
-        minutes: entry.minutes && entry.minutes > 0 ? entry.minutes : 1,
+        // The Keystatic box wins when it is filled in; otherwise count the words.
+        minutes: entry.minutes && entry.minutes > 0 ? entry.minutes : readingMinutes(body),
         publishedDate: entry.publishedDate ?? "",
         updatedDate: entry.updatedDate ?? "",
         coverImage: entry.coverImage ?? null,
+        author: entry.author.trim(),
         featured: entry.featured,
         featureText: entry.featureText || entry.summary,
         body,
@@ -87,7 +100,7 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
 
 /** Card data only, without the body, so it can be passed to client components. */
 export async function getAllStories(): Promise<Story[]> {
-  return (await getAllPosts()).map(({ body: _body, headings: _headings, ...story }) => story);
+  return (await getAllPosts()).map(({ body: _body, headings: _headings, author: _author, ...story }) => story);
 }
 
 export function renderBody(post: Post) {

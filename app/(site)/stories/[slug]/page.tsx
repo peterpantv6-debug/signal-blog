@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedDate || undefined,
       modifiedTime: revisedDate(post) || undefined,
       section: post.category,
+      authors: post.author ? [post.author] : undefined,
     },
   };
 }
@@ -75,7 +76,9 @@ export default async function ArticlePage({ params }: Props) {
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     articleSection: post.category,
-    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    author: post.author
+      ? { "@type": "Person", name: post.author }
+      : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   }).replace(/</g, "\\u003c");
 
@@ -99,7 +102,7 @@ export default async function ArticlePage({ params }: Props) {
             <h1>{post.title}</h1>
             {post.summary && <p className="dek">{post.summary}</p>}
             <div className="meta">
-              <strong>BY SIGNAL</strong><i>•</i>
+              <strong>{`BY ${(post.author || SITE_NAME).toUpperCase()}`}</strong><i>•</i>
               {published && (
                 <>
                   <span><time dateTime={post.publishedDate}>{published}</time></span><i>•</i>
