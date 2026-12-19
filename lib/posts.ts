@@ -55,13 +55,27 @@ const markdocConfig: Config = {
   },
 };
 
+/** Today's date as YYYY-MM-DD in UTC, the day a scheduled post goes live. */
+const todayUtc = () => new Date().toISOString().slice(0, 10);
+
+/** A post is live once its published date has come (a post with no date is live straight away). */
+export const isLive = (publishedDate: string | null | undefined, today = todayUtc()) =>
+  !publishedDate || publishedDate <= today;
+
 /**
  * All published posts, newest first by published date. Posts with "Draft" ticked in Keystatic
- * (draft: true in the file) are left out everywhere: cards, pages and the sitemap.
+ * (draft: true in the file) are left out everywhere: cards, pages and the sitemap, and so are
+ * posts dated in the future (scheduled) until their day comes, in UTC. The site's pages rebuild
+ * themselves every hour (`revalidate` in app/(site)/layout.tsx), so a scheduled post appears
+ * within an hour of midnight UTC on its date, with no new deploy.
  * Cached per request and per build worker.
  */
 export const getAllPosts = cache(async (): Promise<Post[]> => {
-  const entries = (await reader.collections.posts.all()).filter(({ entry }) => !entry.draft);
+  // Drafts are left out, and so are scheduled posts whose published date is still ahead.
+  const today = todayUtc();
+  const entries = (await reader.collections.posts.all()).filter(
+    ({ entry }) => !entry.draft && isLive(entry.publishedDate, today),
+  );
   const posts = await Promise.all(
     entries.map(async ({ slug, entry }): Promise<Post> => {
       const { node } = await entry.content();

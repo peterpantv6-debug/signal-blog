@@ -6,6 +6,10 @@ export const alt = "Signal story";
 export const size = ogSize;
 export const contentType = "image/png";
 
+// Same as the article page: scheduled posts get their picture on their day.
+export const dynamicParams = true;
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   return (await getAllPosts()).map((p) => ({ slug: p.slug }));
 }

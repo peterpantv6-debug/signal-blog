@@ -4,7 +4,10 @@ import { SITE_URL } from "@/lib/site";
 import { storyHref } from "@/lib/stories";
 
 // Served at /sitemap.xml. Lists the home page, the story index and every published
-// post (drafts are left out by getAllStories). Rebuilt on each deploy.
+// post (drafts and scheduled posts are left out by getAllStories). Rebuilt on each
+// deploy and at most once an hour after, so scheduled posts join it on their day.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const stories = await getAllStories();
   return [
