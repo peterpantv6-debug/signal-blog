@@ -10,7 +10,7 @@ import { ArticleHeroIllustration } from "@/components/Illustrations";
 import StoryCard from "@/components/StoryCard";
 import { getAllPosts, renderBody } from "@/lib/posts";
 import { FEED_TYPES, SITE_NAME, SITE_URL } from "@/lib/site";
-import { formatDate, revisedDate, storyHref, topicLabel } from "@/lib/stories";
+import { formatDate, revisedDate, storyHref, topicHref, topicLabel } from "@/lib/stories";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -100,7 +100,10 @@ export default async function ArticlePage({ params }: Props) {
         <section className="article-head">
           <div className="wrap">
             <Link className="back" href="/stories">{"←  ALL STORIES"}</Link>
-            <p className="eyebrow">{`${post.category}   /   ${topicLabel(post.topic).toUpperCase()}`}</p>
+            <p className="eyebrow">
+              {`${post.category}   /   `}
+              <Link href={topicHref(post.topic)}>{topicLabel(post.topic).toUpperCase()}</Link>
+            </p>
             <h1>{post.title}</h1>
             {post.summary && <p className="dek">{post.summary}</p>}
             <div className="meta">
