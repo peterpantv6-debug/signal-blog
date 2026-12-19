@@ -1,4 +1,5 @@
-# Checks that the site still type-checks and builds before a branch is merged.
+# Checks that the site still type-checks, lints, builds and passes the smoke tests
+# before a branch is merged.
 # Vercel also builds every push and keeps the old site live if a build fails;
 # this catches the problem on the branch, before it reaches main.
 name: Build check
@@ -19,4 +20,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm run build
+      # Smoke tests (tests/smoke.spec.ts) against the production build, in Chromium.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

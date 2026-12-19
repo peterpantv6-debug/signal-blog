@@ -12,10 +12,12 @@ Signal is a small editorial blog built from the "Simple Blog" Figma design. Next
 npm install
 npm run dev      # http://localhost:3000, Keystatic admin at /keystatic
 npm run typecheck  # type-check only (tsc --noEmit)
+npm run lint     # ESLint (Next.js rules + TypeScript), eslint.config.mjs
 npm run build    # type-checks and builds; run this before every commit
+npm run test:e2e # Playwright smoke tests against the build (run `npm run build` first)
 ```
 
-There are no tests and no lint script. `npm run build` is the check: it must pass before you commit. `.github/workflows/build.yml` runs `npm ci`, `npm run typecheck` and `npm run build` on pull requests and on pushes to branches other than `main`.
+Before you commit, `npm run lint` and `npm run build` must pass; run `npm run test:e2e` too when you change pages, styles or routing. The smoke tests (`tests/smoke.spec.ts`) open home, stories, the topic filter, one story picked from the list, the 404 page, and check that nothing scrolls sideways at 375 px wide, on a desktop and a phone screen. The first time, install the browser with `npx playwright install chromium`. `.github/workflows/build.yml` runs typecheck, lint, build and the smoke tests on pull requests and on pushes to branches other than `main`, and keeps the Playwright report when a test fails.
 
 ## Deploys: read this first
 

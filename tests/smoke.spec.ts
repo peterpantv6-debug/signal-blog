@@ -1,0 +1,69 @@
+import { expect, test } from "@playwright/test";
+
+// Each test opens one page the way a reader would. They use what is on the page
+// (the first story card, the nav links) rather than fixed post names, so adding or
+// removing posts doesn't break them.
+
+test("home page shows the hero, featured stories and the footer", async ({ page }) => {
+  const response = await page.goto("/");
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle(/Signal/);
+  await expect(page.locator("h1").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "FEATURED ESSAY" })).toBeVisible();
+  await expect(page.locator("footer")).toContainText(`© ${new Date().getFullYear()}`);
+});
+
+test("stories page lists posts and the topic filter is linkable", async ({ page }) => {
+  await page.goto("/stories");
+  await expect(page).toHaveTitle("All stories — Signal");
+  const cards = page.locator(".latest .card");
+  const total = await cards.count();
+  expect(total).toBeGreaterThan(0);
+
+  await page.getByRole("button", { name: "Artificial intelligence" }).click();
+  await expect(page).toHaveURL(/[?&]topic=ai/);
+  await expect(page.getByRole("button", { name: "Artificial intelligence" })).toHaveAttribute("aria-pressed", "true");
+  expect(await cards.count()).toBeLessThanOrEqual(total);
+
+  await page.goto("/stories?topic=ai");
+  await expect(page.getByRole("button", { name: "Artificial intelligence" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a story opens from its card with its own content", async ({ page }) => {
+  await page.goto("/stories");
+  const firstTitle = page.locator(".latest .card h3 a").first();
+  const title = (await firstTitle.textContent())?.trim() ?? "";
+  await firstTitle.click();
+  await expect(page).toHaveURL(/\/stories\/[a-z0-9-]+$/);
+  await expect(page.locator("h1")).toHaveText(title);
+  await expect(page.locator(".prose .lede")).toBeVisible();
+  await expect(page.locator(".meta")).toContainText("MIN READ");
+  await expect(page.locator(".share")).toContainText("Copy link");
+  await expect(page.locator(".related .card").first()).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+});
+
+test("an unknown address shows the site's 404 page", async ({ page }) => {
+  const response = await page.goto("/this-page-does-not-exist");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "This page is off the grid." })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Browse all stories/ })).toBeVisible();
+});
+
+test("a missing story is a 404 too", async ({ page }) => {
+  const response = await page.goto("/stories/no-such-story");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "This page is off the grid." })).toBeVisible();
+});
+
+test("nothing scrolls sideways on a phone-sized screen", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  // Include one story, picked from the list so the test doesn't name a post.
+  await page.goto("/stories");
+  const story = await page.locator(".latest .card h3 a").first().getAttribute("href");
+  for (const path of ["/", "/stories", story ?? "/", "/this-page-does-not-exist"]) {
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});
