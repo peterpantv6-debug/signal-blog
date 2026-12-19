@@ -8,6 +8,7 @@ import React, { cache } from "react";
 import Markdoc, { Tag, type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../keystatic.config";
+import type { SearchEntry } from "./search";
 import type { Story, Topic } from "./stories";
 
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -115,6 +116,14 @@ export const getAllPosts = cache(async (): Promise<Post[]> => {
 /** Card data only, without the body, so it can be passed to client components. */
 export async function getAllStories(): Promise<Story[]> {
   return (await getAllPosts()).map(({ body: _body, headings: _headings, author: _author, ...story }) => story);
+}
+
+/** Every published post for site search: card data plus the body as plain text. */
+export async function getSearchIndex(): Promise<SearchEntry[]> {
+  return (await getAllPosts()).map(({ body, headings: _headings, author: _author, ...story }) => ({
+    ...story,
+    text: body.map((n) => textOf(n)).join(" ").replace(/\s+/g, " ").trim(),
+  }));
 }
 
 export function renderBody(post: Post) {

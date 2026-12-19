@@ -157,6 +157,11 @@ main:focus { outline: none; }
 .filter[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .latest .cards { row-gap: 34px; }
 
+/* Search page: one large box on the sand band, results as the usual cards */
+.search-form { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+.search-input { font: inherit; font-size: 20px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; width: 100%; }
+.search-input::placeholder { color: var(--muted); }
+
 /* ---------- Article ---------- */
 .article-head .wrap { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; padding: 64px 200px 58px; }
 .article-head .back { font-size: 12px; font-weight: 700; color: var(--muted); white-space: pre; }

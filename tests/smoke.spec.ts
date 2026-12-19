@@ -80,3 +80,20 @@ test("the RSS feed lists published posts and every page points to it", async ({ 
   await page.goto("/stories");
   await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute("href", /\/feed\.xml$/);
 });
+
+test("search finds a story by a word from its title", async ({ page }) => {
+  await page.goto("/stories");
+  const title = (await page.locator(".latest .card h3 a").first().textContent())?.trim() ?? "";
+  // The longest word of the first story's title, so the search has something specific to find.
+  const word = title.split(/[^A-Za-z]+/).sort((a, b) => b.length - a.length)[0];
+
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Search" }).click();
+  await expect(page).toHaveURL(/\/search$/);
+  await page.getByLabel("Search stories").fill(word);
+  await expect(page).toHaveURL(new RegExp(`[?&]q=${word}`));
+  await expect(page.locator(".latest .card h3 a", { hasText: title })).toBeVisible();
+
+  // A linked search shows its results straight away; nonsense finds nothing.
+  await page.goto("/search?q=zzqxv");
+  await expect(page.getByText("No stories match that yet.")).toBeVisible();
+});
