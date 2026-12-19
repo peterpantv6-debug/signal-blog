@@ -10,3 +10,8 @@ next-env.d.ts
 # Claude Code: personal settings and notes stay local
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/

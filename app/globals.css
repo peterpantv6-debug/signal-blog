@@ -222,6 +222,8 @@ main:focus { outline: none; }
   :root { --gutter: 20px; }
   .cards { grid-template-columns: 1fr; }
   .hero-copy h1 { font-size: 44px; line-height: 48px; letter-spacing: -1.6px; }
+  /* Long eyebrow lines ("THE SIGNAL JOURNAL / ALL STORIES") wrap instead of running off a phone screen. */
+  .eyebrow { white-space: pre-wrap; }
   .feature-copy h2, .featured-copy h2 { font-size: 34px; line-height: 40px; letter-spacing: -1px; }
   .index-head h1, .article-head h1 { font-size: 40px; line-height: 46px; letter-spacing: -1.4px; }
   .newsletter-intro h2 { font-size: 30px; line-height: 36px; }
