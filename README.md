@@ -32,6 +32,7 @@ npm run build && npm start   # production
 - `lib/posts.ts`: reads and renders the published posts at build time (drafts are left out). `lib/stories.ts`: the story type and topic list. Topic tags for the filters were assigned by hand because the design doesn't define them.
 
 - `app/sitemap.ts`, `app/robots.ts`, `app/icon.svg` and the `opengraph-image.tsx` files: the sitemap, robots.txt, favicon and link preview pictures. `lib/site.ts` holds the site's address and name.
+- `app/feed.xml/route.ts`: the RSS feed at `/feed.xml`, with the 20 newest published posts in full. Feed readers find it from any page of the site.
 
 ### Newsletter
 

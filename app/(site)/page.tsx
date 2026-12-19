@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import FeatureArt from "@/components/FeatureArt";
 import { HomeHeroIllustration } from "@/components/Illustrations";
 import { getAllStories } from "@/lib/posts";
+import { FEED_TYPES } from "@/lib/site";
 import { featuredStories, formatDate, storyHref, type Story } from "@/lib/stories";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: { canonical: "/", types: FEED_TYPES } };
 
 function FeatureCopy({ story, eyebrow }: { story: Story; eyebrow: string }) {
   return (

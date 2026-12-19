@@ -3,9 +3,10 @@ import Link from "next/link";
 import FeatureArt from "@/components/FeatureArt";
 import StoryGrid from "@/components/StoryGrid";
 import { getAllStories } from "@/lib/posts";
+import { FEED_TYPES } from "@/lib/site";
 import { featuredStories, formatDate, storyHref } from "@/lib/stories";
 
-export const metadata: Metadata = { title: "All stories", alternates: { canonical: "/stories" } };
+export const metadata: Metadata = { title: "All stories", alternates: { canonical: "/stories", types: FEED_TYPES } };
 
 export default async function StoriesPage() {
   // Newest first, by published date.
