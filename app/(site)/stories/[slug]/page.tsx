@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleToc from "@/components/ArticleToc";
 import CopyLinkButton from "@/components/CopyLinkButton";
+import NativeShareButton from "@/components/NativeShareButton";
+import ReadingProgress from "@/components/ReadingProgress";
 import { ArticleHeroIllustration } from "@/components/Illustrations";
 import StoryCard from "@/components/StoryCard";
 import { getAllPosts, renderBody } from "@/lib/posts";
@@ -50,7 +52,14 @@ export default async function ArticlePage({ params }: Props) {
   if (index === -1) notFound();
   const post = posts[index];
   const pageUrl = new URL(storyHref(post.slug), SITE_URL).href;
-  const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
+  const shareTitle = post.title.replace(/[.]$/, "");
+  const url = encodeURIComponent(pageUrl);
+  const text = encodeURIComponent(shareTitle);
+  const shareLinks = [
+    { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
+    { label: "X", href: `https://x.com/intent/post?text=${text}&url=${url}` },
+  ];
+  const mailto = `mailto:?subject=${text}&body=${encodeURIComponent(`${shareTitle}\n\n${pageUrl}`)}`;
   const published = formatDate(post.publishedDate);
   const updated = revisedDate(post);
 
@@ -70,12 +79,18 @@ export default async function ArticlePage({ params }: Props) {
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   }).replace(/</g, "\\u003c");
 
-  // "Keep exploring" shows the next three posts, wrapping around.
-  const related = Array.from({ length: Math.min(3, posts.length - 1) }, (_, i) => posts[(index + 1 + i) % posts.length]);
+  // "Keep exploring": up to three posts on the same topic, newest first, topped up with
+  // the newest posts on other topics when the topic has fewer than three.
+  const others = posts.filter((p) => p.slug !== post.slug);
+  const related = [
+    ...others.filter((p) => p.topic === post.topic),
+    ...others.filter((p) => p.topic !== post.topic),
+  ].slice(0, 3);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <ReadingProgress />
       <article>
         <section className="article-head">
           <div className="wrap">
@@ -120,7 +135,11 @@ export default async function ArticlePage({ params }: Props) {
               <div className="share">
                 <span className="label">SHARE THIS STORY</span>
                 <CopyLinkButton />
-                <a href={shareUrl} target="_blank" rel="noopener noreferrer">{"LinkedIn  ↗"}</a>
+                {shareLinks.map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">{`${l.label}  ↗`}</a>
+                ))}
+                <a href={mailto}>{"Email  ↗"}</a>
+                <NativeShareButton title={shareTitle} />
               </div>
             </div>
           </div>

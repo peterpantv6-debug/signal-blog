@@ -184,9 +184,15 @@ main:focus { outline: none; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--ink); }
 .prose img { border-radius: 6px; }
-.share { display: flex; align-items: center; gap: 20px; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .share .label { font-size: 11px; font-weight: 700; color: var(--muted); }
 .share a, .share button { font-size: 13px; font-weight: 600; white-space: pre; background: none; border: 0; cursor: pointer; color: var(--ink); }
+
+/* Reading progress: fills left to right as the article scrolls by (components/ReadingProgress.tsx). */
+.reading-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 4px; background: var(--lime);
+  transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none;
+}
 
 .related { background: var(--sand); }
 .related .wrap { display: flex; flex-direction: column; gap: 36px; padding-top: 72px; padding-bottom: 88px; }
