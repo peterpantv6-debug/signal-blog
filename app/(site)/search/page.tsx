@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Search from "@/components/Search";
+import { FEED_TYPES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Search",
   description: "Search every Signal story by title, topic or words in the article.",
-  alternates: { canonical: "/search" },
+  alternates: { canonical: "/search", types: FEED_TYPES },
 };
 
 export default function SearchPage() {

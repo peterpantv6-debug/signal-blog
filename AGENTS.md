@@ -34,6 +34,7 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 | `app/(site)/` | Public pages, sharing one layout (skip link, nav, footer, Inter font) |
 | `app/(site)/stories/[slug]/page.tsx` | One article page per post, built from `content/posts` at build time, with `BlogPosting` JSON-LD |
 | `app/(site)/search/page.tsx` | Search page. `components/Search.tsx` loads `/search-index.json` (`app/search-index.json/route.ts`) once and searches it in the browser; matching is in `lib/search.ts` |
+| `app/(site)/topics/[topic]/page.tsx` | One page per topic, listing that topic's posts, prebuilt; other `/topics/...` addresses are a 404 |
 | `app/(site)/not-found.tsx` | The site's 404 page. `app/(site)/[...missing]/` sends every unknown address to it (a plain `app/not-found.tsx` can't, because the site and Keystatic each have their own root layout) |
 | `app/keystatic/` | Keystatic admin UI, with its own root layout (no site chrome) |
 | `app/api/keystatic/` | Keystatic API route, built lazily on first request |
@@ -63,7 +64,7 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 - Article extras: "Keep exploring" shows up to three posts on the same topic, topped up with the newest others; a lime reading-progress bar runs along the top of the window (`components/ReadingProgress.tsx`); the share row has Copy link, LinkedIn, X, Email and, where the browser has a share sheet (most phones), More (`components/NativeShareButton.tsx`).
 - Search (`/search`, linked from the nav) needs no server or outside service: the index is a static JSON file of every published post's card data and plain text, rebuilt with the site, and the query is kept in the address (`/search?q=ai`). Every word must match the start of a word; title hits rank first.
 - The topic filter on `/stories` is kept in the address (`/stories?topic=ai`), so topics can be linked to and shared (`components/StoryGrid.tsx`). The page is still prebuilt: the server renders every story and the browser applies the topic.
-- Topic tags (`ai`, `digital`, `creativity`) aren't in the Figma file. They're defined once in `lib/stories.ts` (`Topic`, `TOPICS`); `keystatic.config.ts` builds its topic select from `TOPIC_OPTIONS`.
+- Topic tags (`ai`, `digital`, `creativity`) aren't in the Figma file. They're defined once in `lib/stories.ts` (`Topic`, `TOPICS`); `keystatic.config.ts` builds its topic select from `TOPIC_OPTIONS`. Each topic also has its own page at `/topics/<topic>` (`app/(site)/topics/[topic]/page.tsx`), with a heading and description from `TOPIC_PAGES`; add an entry there when you add a topic. The topic on an article links to its page.
 
 ## Code style
 

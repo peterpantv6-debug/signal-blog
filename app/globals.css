@@ -154,7 +154,8 @@ main:focus { outline: none; }
 .section-head .eyebrow { font-size: 11px; letter-spacing: 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; }
 .filter { border: 0; cursor: pointer; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 500; padding: 10px 16px; border-radius: 5px; }
-.filter[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.filter[aria-pressed="true"], .filter[aria-current="page"] { background: var(--ink); color: #fff; }
+a.filter, a.filter:hover { text-decoration: none; }
 .latest .cards { row-gap: 34px; }
 
 /* Search page: one large box on the sand band, results as the usual cards */

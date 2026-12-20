@@ -97,3 +97,21 @@ test("search finds a story by a word from its title", async ({ page }) => {
   await page.goto("/search?q=zzqxv");
   await expect(page.getByText("No stories match that yet.")).toBeVisible();
 });
+
+test("a topic page lists only stories on that topic", async ({ page }) => {
+  const response = await page.goto("/topics/ai");
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle("Artificial intelligence — Signal");
+  const topics = page.getByRole("navigation", { name: "Topics" });
+  await expect(topics.getByRole("link", { name: "Artificial intelligence", exact: true })).toHaveAttribute("aria-current", "page");
+  const cards = page.locator(".latest .card");
+  expect(await cards.count()).toBeGreaterThan(0);
+
+  // The topic on an article links back to its topic page.
+  await cards.first().locator("h3 a").click();
+  await page.locator(".article-head .eyebrow a").click();
+  await expect(page).toHaveURL(/\/topics\/ai$/);
+
+  const missing = await page.goto("/topics/not-a-topic");
+  expect(missing?.status()).toBe(404);
+});
