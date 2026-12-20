@@ -93,7 +93,7 @@ main:focus { outline: none; }
 .signup-field { display: flex; align-items: center; justify-content: space-between; background: var(--paper); border-radius: 6px; padding: 7px 7px 7px 20px; }
 .signup-field input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; color: var(--ink); outline: none; }
 .signup-field:focus-within { box-shadow: 0 0 0 2px var(--ink); }
-.signup-field input::placeholder { color: #7d8278; }
+.signup-field input::placeholder { color: #6f736b; } /* 4.55:1 on --paper (was #7d8278, 3.70:1) */
 .signup-field .btn { background: var(--ink); color: #fff; border-radius: 4px; padding: 15px 20px; font-size: 14px; }
 .signup small { font-size: 12px; color: #536045; }
 
