@@ -36,6 +36,29 @@ export const TOPIC_OPTIONS = TOPICS.filter((t) => t.key !== "all").map((t) => ({
 
 export const topicLabel = (topic: Topic) => TOPICS.find((t) => t.key === topic)?.label ?? topic;
 
+/** Every topic key, in the order of TOPICS. */
+export const TOPIC_KEYS = TOPIC_OPTIONS.map((t) => t.value);
+
+export const isTopic = (value: string): value is Topic => (TOPIC_KEYS as string[]).includes(value);
+
+/** Heading and description for each topic page (/topics/<topic>), also used for its metadata. */
+export const TOPIC_PAGES: Record<Topic, { heading: string; description: string }> = {
+  ai: {
+    heading: "Thinking with machines.",
+    description: "Essays on artificial intelligence: what it is good for, where it falls short, and how to keep the human part.",
+  },
+  digital: {
+    heading: "Living well online.",
+    description: "Stories about screens, attention and the small habits that make digital life feel more human.",
+  },
+  creativity: {
+    heading: "Where ideas come from.",
+    description: "Notes on curiosity, craft and making things, with and without new tools.",
+  },
+};
+
+export const topicHref = (topic: Topic) => `/topics/${topic}`;
+
 export const storyHref = (slug: string) => `/stories/${slug}`;
 
 /**
