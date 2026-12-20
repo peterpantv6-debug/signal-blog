@@ -18,6 +18,7 @@ export default function Nav() {
         <nav className="nav-links" aria-label="Primary">
           <Link href="/stories" aria-current={onStories ? "page" : undefined}>Stories</Link>
           <Link href="/stories#latest" aria-current={onTopics ? "page" : undefined}>Topics</Link>
+          <Link href="/search" aria-current={pathname === "/search" ? "page" : undefined}>Search</Link>
         </nav>
       </div>
     </header>
