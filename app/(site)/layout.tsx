@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { FEED_TYPES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
@@ -31,6 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             connected to a mailing-list service. See README, "Newsletter". */}
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        {/* Vercel Web Analytics: privacy-friendly page views, no cookies. Only sends data
+            on Vercel deployments; does nothing in local dev. Admin pages (/keystatic) aren't tracked. */}
+        <Analytics />
       </body>
     </html>
   );
