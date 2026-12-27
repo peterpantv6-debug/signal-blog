@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+<rect width="1296" height="440" fill="#f9f8f3"/>
+<rect x="164" y="170" width="88" height="72" rx="14" fill="#e7e3f5"/><path d="M180 240 L180 262 L204 240 Z" fill="#e7e3f5"/><rect x="180" y="192" width="56" height="6" rx="3" fill="#c5bbed"/><rect x="180" y="210" width="40" height="6" rx="3" fill="#c5bbed"/>
+<rect x="274" y="170" width="88" height="72" rx="14" fill="#e7e3f5"/><path d="M290 240 L290 262 L314 240 Z" fill="#e7e3f5"/><rect x="290" y="192" width="56" height="6" rx="3" fill="#c5bbed"/><rect x="290" y="210" width="40" height="6" rx="3" fill="#c5bbed"/>
+<rect x="934" y="170" width="88" height="72" rx="14" fill="#e7e3f5"/><path d="M950 240 L950 262 L974 240 Z" fill="#e7e3f5"/><rect x="950" y="192" width="56" height="6" rx="3" fill="#c5bbed"/><rect x="950" y="210" width="40" height="6" rx="3" fill="#c5bbed"/>
+<rect x="1044" y="170" width="88" height="72" rx="14" fill="#e7e3f5"/><path d="M1060 240 L1060 262 L1084 240 Z" fill="#e7e3f5"/><rect x="1060" y="192" width="56" height="6" rx="3" fill="#c5bbed"/><rect x="1060" y="210" width="40" height="6" rx="3" fill="#c5bbed"/>
+<rect x="384" y="170" width="88" height="72" rx="14" fill="#c5bbed"/><path d="M400 240 L400 262 L424 240 Z" fill="#c5bbed"/><rect x="400" y="192" width="56" height="6" rx="3" fill="#8e84bc"/><rect x="400" y="210" width="40" height="6" rx="3" fill="#8e84bc"/>
+<rect x="494" y="170" width="88" height="72" rx="14" fill="#c5bbed"/><path d="M510 240 L510 262 L534 240 Z" fill="#c5bbed"/><rect x="510" y="192" width="56" height="6" rx="3" fill="#8e84bc"/><rect x="510" y="210" width="40" height="6" rx="3" fill="#8e84bc"/>
+<rect x="714" y="170" width="88" height="72" rx="14" fill="#c5bbed"/><path d="M730 240 L730 262 L754 240 Z" fill="#c5bbed"/><rect x="730" y="192" width="56" height="6" rx="3" fill="#8e84bc"/><rect x="730" y="210" width="40" height="6" rx="3" fill="#8e84bc"/>
+<rect x="824" y="170" width="88" height="72" rx="14" fill="#c5bbed"/><path d="M840 240 L840 262 L864 240 Z" fill="#c5bbed"/><rect x="840" y="192" width="56" height="6" rx="3" fill="#8e84bc"/><rect x="840" y="210" width="40" height="6" rx="3" fill="#8e84bc"/>
+<circle cx="661" cy="217" r="48" fill="#20242b"/>
+<path d="M633 247 L625 281 L657 263 Z" fill="#20242b"/>
+<circle cx="648" cy="204" r="48" fill="#d8f26a"/>
+<path d="M620 234 L612 268 L644 250 Z" fill="#d8f26a"/>
+<path d="M624 208 q 8 -18 16 0 t 16 0 t 16 0" fill="none" stroke="#20242b" stroke-width="4" stroke-linecap="round"/>
+<rect x="164" y="318" width="968" height="2" fill="#c5bbed"/>
+<text x="40" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#555b66">SIGNAL / VOICE</text>
+<text x="1256" y="404" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#555b66">ONE OF A KIND</text>
+</svg>
