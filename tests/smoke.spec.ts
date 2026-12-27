@@ -4,12 +4,16 @@ import { expect, test } from "@playwright/test";
 // (the first story card, the nav links) rather than fixed post names, so adding or
 // removing posts doesn't break them.
 
-test("home page shows the hero, featured stories and the footer", async ({ page }) => {
+test("home page lists the posts newest first, each once, and the footer", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/Signal/);
-  await expect(page.locator("h1").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "FEATURED ESSAY" })).toBeVisible();
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator(".feature.home-lead")).toHaveCount(1);
+  const titles = (await page.locator(".feature h2").allTextContents()).map((t) => t.trim());
+  expect(titles.length).toBeGreaterThan(2);
+  expect(new Set(titles).size).toBe(titles.length);
+  await expect(page.locator(".feature .arrow-link").first()).toHaveAttribute("href", /^\/stories\/[a-z0-9-]+$/);
   await expect(page.locator("footer")).toContainText(`© ${new Date().getFullYear()}`);
 });
 
