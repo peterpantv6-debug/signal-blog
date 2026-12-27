@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+  <rect width="1296" height="440" fill="#f9f8f3"/>
+  <g fill="#c5bbed">
+    <circle cx="90" cy="150" r="4"/><circle cx="130" cy="150" r="4"/><circle cx="170" cy="150" r="4"/>
+    <circle cx="90" cy="190" r="4"/><circle cx="130" cy="190" r="4"/><circle cx="170" cy="190" r="4"/>
+    <circle cx="90" cy="230" r="4"/><circle cx="130" cy="230" r="4"/><circle cx="170" cy="230" r="4"/>
+  </g>
+  <rect x="1090" y="300" width="130" height="8" rx="4" fill="#d8f26a"/>
+  <rect x="1090" y="322" width="90" height="8" rx="4" fill="#8a9094"/>
+  <g transform="rotate(-12 520 220)">
+    <rect x="453" y="88" width="150" height="276" rx="22" fill="#c5bbed"/>
+    <rect x="440" y="75" width="150" height="276" rx="22" fill="#20242b"/>
+    <rect x="462" y="97" width="44" height="44" rx="12" fill="#343941"/>
+    <circle cx="484" cy="119" r="11" fill="#555b66"/>
+    <circle cx="484" cy="119" r="4" fill="#181b20"/>
+    <rect x="490" y="300" width="50" height="6" rx="3" fill="#555b66"/>
+  </g>
+  <circle cx="770" cy="224" r="118" fill="#d8f26a"/>
+  <rect x="840" y="206" width="72" height="36" rx="18" fill="#e7e3f5" stroke="#20242b" stroke-width="2"/>
+  <circle cx="770" cy="224" r="78" fill="#e7e3f5" stroke="#20242b" stroke-width="2"/>
+  <circle cx="770" cy="224" r="60" fill="#20242b"/>
+  <circle cx="750" cy="206" r="12" fill="#555b66"/>
+  <text x="60" y="64" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b">SIGNAL / 014</text>
+  <text x="1090" y="372" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#555b66">FACE DOWN</text>
+</svg>

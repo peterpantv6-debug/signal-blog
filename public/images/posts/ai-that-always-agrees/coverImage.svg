@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+  <rect width="1296" height="440" fill="#343941"/>
+  <rect x="190" y="60" width="150" height="54" rx="16" fill="#555b66"/>
+  <path d="M206 110 L200 130 L224 112 Z" fill="#555b66"/>
+  <circle cx="242" cy="87" r="5" fill="#f9f8f3"/>
+  <circle cx="265" cy="87" r="5" fill="#f9f8f3"/>
+  <circle cx="288" cy="87" r="5" fill="#f9f8f3"/>
+  <circle cx="1060" cy="120" r="5" fill="#8e84bc"/>
+  <circle cx="1090" cy="120" r="5" fill="#8e84bc"/>
+  <circle cx="1120" cy="120" r="5" fill="#8e84bc"/>
+  <rect x="490" y="58" width="240" height="64" rx="18" fill="#20242b"/>
+  <rect x="480" y="48" width="240" height="64" rx="18" fill="#c5bbed"/>
+  <path d="M696 108 L712 128 L680 110 Z" fill="#c5bbed"/>
+  <text x="600" y="90" text-anchor="middle" font-size="26" fill="#20242b" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="1">YES</text>
+  <rect x="580" y="142" width="240" height="64" rx="18" fill="#20242b"/>
+  <rect x="570" y="132" width="240" height="64" rx="18" fill="#d8f26a"/>
+  <path d="M786 192 L802 212 L770 194 Z" fill="#d8f26a"/>
+  <text x="690" y="174" text-anchor="middle" font-size="26" fill="#20242b" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="1">YES</text>
+  <rect x="500" y="226" width="240" height="64" rx="18" fill="#20242b"/>
+  <rect x="490" y="216" width="240" height="64" rx="18" fill="#e7e3f5"/>
+  <path d="M706 276 L722 296 L690 278 Z" fill="#e7e3f5"/>
+  <text x="610" y="258" text-anchor="middle" font-size="26" fill="#20242b" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="1">YES</text>
+  <rect x="566" y="310" width="240" height="64" rx="18" fill="#20242b"/>
+  <rect x="556" y="300" width="240" height="64" rx="18" fill="#b5a9e1"/>
+  <path d="M772 360 L788 380 L756 362 Z" fill="#b5a9e1"/>
+  <text x="676" y="342" text-anchor="middle" font-size="26" fill="#20242b" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="1">YES</text>
+  <text x="40" y="404" font-size="13" fill="#7f808c" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="1">SIGNAL / 017</text>
+</svg>
