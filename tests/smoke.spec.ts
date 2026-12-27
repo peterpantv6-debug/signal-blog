@@ -4,16 +4,16 @@ import { expect, test } from "@playwright/test";
 // (the first story card, the nav links) rather than fixed post names, so adding or
 // removing posts doesn't break them.
 
-test("home page leads with the newest post, then the featured stories and the footer", async ({ page }) => {
+test("home page lists the posts newest first, each once, and the footer", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/Signal/);
-  await expect(page.locator("h1").first()).toBeVisible();
-  await expect(page.locator(".hero .eyebrow")).toContainText("FEATURED ESSAY");
-  await expect(page.locator(".hero h1 a")).toHaveAttribute("href", /^\/stories\/[a-z0-9-]+$/);
-  // The newest post leads the page once, so the blocks below it show other posts.
-  const lead = (await page.locator(".hero h1").textContent())?.trim();
-  for (const title of await page.locator(".feature h2").allTextContents()) expect(title.trim()).not.toBe(lead);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator(".feature.home-lead")).toHaveCount(1);
+  const titles = (await page.locator(".feature h2").allTextContents()).map((t) => t.trim());
+  expect(titles.length).toBeGreaterThan(2);
+  expect(new Set(titles).size).toBe(titles.length);
+  await expect(page.locator(".feature .arrow-link").first()).toHaveAttribute("href", /^\/stories\/[a-z0-9-]+$/);
   await expect(page.locator("footer")).toContainText(`© ${new Date().getFullYear()}`);
 });
 

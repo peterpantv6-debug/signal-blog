@@ -108,15 +108,13 @@ main:focus { outline: none; }
 .footer-details p { color: #a5aba6; }
 
 /* ---------- Home ---------- */
+/* A heading for screen readers only (the home page's h1). */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero .wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 66px; padding-bottom: 72px; }
 .hero-copy { width: 590px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
 .hero-copy h1 { font-size: 68px; line-height: 73px; letter-spacing: -2.8px; font-weight: 700; }
 .hero-copy p { font-size: 19px; line-height: 30px; color: var(--muted); max-width: 500px; }
 .hero .illo { width: 658px; }
-.hero .illo img { aspect-ratio: 658 / 500; }
-/* The newest post's title in the home hero: sized like the feature blocks, since titles run longer than the old tagline. */
-.hero-copy h1.hero-title { font-size: 50px; line-height: 56px; letter-spacing: -1.6px; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 
 .feature .wrap { display: flex; align-items: center; gap: 72px; padding-top: 88px; padding-bottom: 88px; }
 .feature-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
@@ -234,7 +232,7 @@ a.filter, a.filter:hover { text-decoration: none; }
   .hero-copy h1 { font-size: 44px; line-height: 48px; letter-spacing: -1.6px; }
   /* Long eyebrow lines ("THE SIGNAL JOURNAL / ALL STORIES") wrap instead of running off a phone screen. */
   .eyebrow { white-space: pre-wrap; }
-  .feature-copy h2, .featured-copy h2, .hero-copy h1.hero-title { font-size: 34px; line-height: 40px; letter-spacing: -1px; }
+  .feature-copy h2, .featured-copy h2 { font-size: 34px; line-height: 40px; letter-spacing: -1px; }
   .index-head h1, .article-head h1 { font-size: 40px; line-height: 46px; letter-spacing: -1.4px; }
   .newsletter-intro h2 { font-size: 30px; line-height: 36px; }
   .footer-top, .footer-details { flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -299,10 +297,10 @@ a.filter, a.filter:hover { text-decoration: none; }
 [data-theme="winter"] .illo [fill="#716b9e"],
 [data-theme="winter"] .illo [fill="#77728e"] { fill: #6b7f98; }
 
-/* Light snow falling over the home hero's picture. Each layer moves by whole tiles, so the loop
+/* Light snow falling over the picture at the top of the home page. Each layer moves by whole tiles, so the loop
    has no jump. It stands still for people whose device asks for less motion. */
-[data-theme="winter"] .hero .illo { position: relative; }
-[data-theme="winter"] .hero .illo::after {
+[data-theme="winter"] .hero .illo, [data-theme="winter"] .home-lead .illo { position: relative; }
+[data-theme="winter"] .hero .illo::after, [data-theme="winter"] .home-lead .illo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image:
     radial-gradient(circle, rgba(255, 255, 255, .95) 0 2px, transparent 2.5px),
@@ -316,7 +314,7 @@ a.filter, a.filter:hover { text-decoration: none; }
   to { background-position: 0 140px, 130px 240px, 20px 210px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-theme="winter"] .hero .illo::after { animation: none; }
+  [data-theme="winter"] .hero .illo::after, [data-theme="winter"] .home-lead .illo::after { animation: none; }
 }
 
 /* ---------- Holiday touches (Christmas and New Year) ----------
@@ -341,7 +339,7 @@ a.filter, a.filter:hover { text-decoration: none; }
 @keyframes holiday-twinkle { from { opacity: 1; } to { opacity: .6; } }
 
 /* Gold sparkles for the new year, mixed into the home hero's snow. */
-[data-holidays] .hero .illo::after {
+[data-holidays] .hero .illo::after, [data-holidays] .home-lead .illo::after {
   background-image:
     radial-gradient(circle, rgba(255, 255, 255, .95) 0 2px, transparent 2.5px),
     radial-gradient(circle, rgba(255, 255, 255, .8) 0 1.5px, transparent 2px),

@@ -34,7 +34,7 @@ export default config({
         featured: fields.checkbox({
           label: "Featured",
           description:
-            "No longer used: the newest published post is featured automatically on the home page and the stories page.",
+            "Puts this post at the very top of the home page, labeled Featured essay. Leave it unticked to list the post by date. If several are ticked, the newest goes first.",
           defaultValue: false,
         }),
         featureText: fields.text({

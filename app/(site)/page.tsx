@@ -4,7 +4,7 @@ import FeatureArt from "@/components/FeatureArt";
 import { HomeHeroIllustration } from "@/components/Illustrations";
 import { getAllStories } from "@/lib/posts";
 import { FEED_TYPES, SITE_TAGLINE } from "@/lib/site";
-import { featuredStories, formatDate, storyHref, type Story } from "@/lib/stories";
+import { featuredStories, formatDate, storyHref, topicLabel, type Story } from "@/lib/stories";
 
 export const metadata: Metadata = { alternates: { canonical: "/", types: FEED_TYPES } };
 
@@ -29,66 +29,49 @@ function FeatureCopy({ story, eyebrow }: { story: Story; eyebrow: string }) {
 }
 
 export default async function HomePage() {
-  // The newest published post leads the page in the top section, and the next two fill the
-  // large blocks below it, so a new post is featured as soon as it is published and none shows
-  // twice. With no posts the top section falls back to the site's own intro; with fewer posts
-  // the empty blocks are left out.
-  const [first, second, third] = featuredStories(await getAllStories());
+  // Every published post, newest first, each in the same large block (dark and light in turn).
+  // A post with the Featured box ticked goes first instead, labeled "FEATURED ESSAY"; if several
+  // are ticked, the newest of them. The first block carries the winter snow (.home-lead).
+  const stories = featuredStories(await getAllStories());
+  const featured = stories.find((story) => story.featured);
+  const ordered = featured ? [featured, ...stories.filter((story) => story !== featured)] : stories;
+
+  if (ordered.length === 0) {
+    return (
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-copy">
+            <p className="eyebrow">{"THE FUTURE, EXPLAINED   /   01"}</p>
+            <h1>{`${SITE_TAGLINE}.`}</h1>
+            <p>Thoughtful stories on technology, creativity, and the ideas shaping how we live next.</p>
+            <Link className="btn btn-lime" href="/stories">{"Explore the journal  ↗"}</Link>
+          </div>
+          <div className="illo"><HomeHeroIllustration /></div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <>
-      <section className="hero">
-        <div className="wrap">
-          {first ? (
-            <div className="hero-copy">
-              <p className="eyebrow">{`${SITE_TAGLINE.toUpperCase()}   /   FEATURED ESSAY`}</p>
-              <h1 className="hero-title"><Link href={storyHref(first.slug)}>{first.title}</Link></h1>
-              <p>{first.featureText}</p>
-              <div className="meta">
-                <strong>{first.category}</strong><i>•</i>
-                {formatDate(first.publishedDate) && (
-                  <>
-                    <span><time dateTime={first.publishedDate}>{formatDate(first.publishedDate)}</time></span><i>•</i>
-                  </>
-                )}
-                <span>{`${first.minutes} MIN READ`}</span>
-              </div>
-              <div className="hero-actions">
-                <Link className="btn btn-lime" href={storyHref(first.slug)}>{"Read the story  ↗"}</Link>
-                <Link className="arrow-link" href="/stories">{"Explore the journal  ↗"}</Link>
-              </div>
+      <h1 className="visually-hidden">{`Signal: ${SITE_TAGLINE}`}</h1>
+      {ordered.map((story, i) => {
+        const dark = i % 2 === 0;
+        const eyebrow =
+          story === featured ? "FEATURED ESSAY" : `${String(featured ? i : i + 1).padStart(2, "0")}   /   ${topicLabel(story.topic).toUpperCase()}`;
+        const art = dark
+          ? <div className="illo"><FeatureArt story={story} fallback="ai" width={560} height={410} /></div>
+          : <div className="illo"><FeatureArt story={story} fallback="future" width={634} height={410} /></div>;
+        return (
+          <section key={story.slug} className={`feature ${dark ? "dark" : "light"}${i === 0 ? " home-lead" : ""}`}>
+            <div className="wrap">
+              {dark && art}
+              <FeatureCopy story={story} eyebrow={eyebrow} />
+              {!dark && art}
             </div>
-          ) : (
-            <div className="hero-copy">
-              <p className="eyebrow">{"THE FUTURE, EXPLAINED   /   01"}</p>
-              <h1>{`${SITE_TAGLINE}.`}</h1>
-              <p>Thoughtful stories on technology, creativity, and the ideas shaping how we live next.</p>
-              <Link className="btn btn-lime" href="/stories">{"Explore the journal  ↗"}</Link>
-            </div>
-          )}
-          <div className="illo">
-            {first ? <FeatureArt story={first} fallback="ai" width={658} height={500} /> : <HomeHeroIllustration />}
-          </div>
-        </div>
-      </section>
-
-      {second && (
-        <section className="feature dark">
-          <div className="wrap">
-            <div className="illo"><FeatureArt story={second} fallback="ai" width={560} height={410} /></div>
-            <FeatureCopy story={second} eyebrow={"02   /   IDEAS IN PRACTICE"} />
-          </div>
-        </section>
-      )}
-
-      {third && (
-        <section className="feature light">
-          <div className="wrap">
-            <FeatureCopy story={third} eyebrow={"03   /   THE BIGGER PICTURE"} />
-            <div className="illo"><FeatureArt story={third} fallback="future" width={634} height={410} /></div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })}
     </>
   );
 }
