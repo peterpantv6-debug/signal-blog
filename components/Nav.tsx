@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BRAND_MARK } from "@/lib/theme";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -12,7 +13,7 @@ export default function Nav() {
     <header className="nav">
       <div className="wrap">
         <Link className="brand" href="/" aria-label="Signal home">
-          <span className="star">✦</span>
+          <span className="star" aria-hidden="true">{BRAND_MARK}</span>
           <span className="word">signal</span>
         </Link>
         <nav className="nav-links" aria-label="Primary">

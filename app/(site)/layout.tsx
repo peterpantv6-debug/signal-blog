@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { SITE_THEME } from "@/lib/theme";
 import { FEED_TYPES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
@@ -23,8 +24,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // data-theme picks the look (winter or original). See lib/theme.ts to switch back.
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} data-theme={SITE_THEME}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <Nav />

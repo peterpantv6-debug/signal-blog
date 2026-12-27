@@ -236,3 +236,81 @@ a.filter, a.filter:hover { text-decoration: none; }
   .footer-top, .footer-details { flex-direction: column; align-items: flex-start; gap: 20px; }
   .footer-links { flex-wrap: wrap; gap: 20px; }
 }
+
+/* ---------- Winter theme ----------
+   On while lib/theme.ts sets SITE_THEME to "winter" (the layout puts data-theme="winter" on <html>).
+   It only overrides the colors above, so switching back to "original" brings the Figma look back
+   unchanged. Every text color here meets WCAG AA contrast on its background. */
+[data-theme="winter"] {
+  --ink: #14202b;    /* night navy */
+  --ink-2: #1b2a38;  /* midnight blue: dark blocks and footer */
+  --muted: #566472;  /* slate */
+  --paper: #f4f7fa;  /* snow white */
+  --sand: #e6edf3;   /* frost */
+  --line: #d3dde6;
+  --lime: #8fd3f4;   /* the accent, ice blue in winter */
+  --lilac: #cfdcf2;  /* pale winter sky */
+}
+[data-theme="winter"] .footer { color: #d3dce4; }
+[data-theme="winter"] .footer-details p,
+[data-theme="winter"] .feature.dark .meta { color: #a3b0bd; }
+[data-theme="winter"] .feature.dark .feature-copy p { color: #c4ccd4; }
+
+/* The drawn illustrations (components/Illustrations.tsx) keep their shapes and take winter colors.
+   Post cover pictures (<img>) are left as they are. */
+[data-theme="winter"] .illo [fill="#d8f26a"] { fill: var(--lime); }
+[data-theme="winter"] .illo [fill="#20242b"] { fill: var(--ink-2); }
+[data-theme="winter"] .illo [fill="#181b20"] { fill: var(--ink); }
+[data-theme="winter"] .illo [fill="#c5bbed"] { fill: var(--lilac); }
+[data-theme="winter"] .illo [fill="#f9f8f3"] { fill: var(--paper); }
+[data-theme="winter"] .illo [stroke="#a197d1"] { stroke: #9fb4d6; }
+[data-theme="winter"] .illo [fill="#8e84bc"] { fill: #8ea6c8; }
+[data-theme="winter"] .illo [fill="#e7e3f5"],
+[data-theme="winter"] .illo [fill="#e5e0f4"] { fill: #eef3f9; }
+[data-theme="winter"] .illo [fill="#b5a9e1"] { fill: #b3c6e3; }
+[data-theme="winter"] .illo [fill="#cfcbe0"] { fill: #cfdcea; }
+[data-theme="winter"] .illo [fill="#373b43"] { fill: #2a3a4a; }
+[data-theme="winter"] .illo [fill="#343941"] { fill: #24364a; }
+[data-theme="winter"] .illo [fill="#454a52"] { fill: #33475c; }
+[data-theme="winter"] .illo [fill="#7f808c"] { fill: #8796a6; }
+[data-theme="winter"] .illo [fill="#555b66"] { fill: #5b6b7c; }
+[data-theme="winter"] .illo [stroke="#8a9094"],
+[data-theme="winter"] .illo [stroke="#81878a"] { stroke: #7f90a0; }
+[data-theme="winter"] .illo [fill="#e6e8e0"] { fill: #e3eaf0; }
+[data-theme="winter"] .illo [fill="#aeb4ab"],
+[data-theme="winter"] .illo [fill="#a7b1a4"] { fill: #aab7c4; }
+[data-theme="winter"] .illo [fill="#858a83"] { fill: #8592a0; }
+[data-theme="winter"] .illo [fill="#d8e3d4"],
+[data-theme="winter"] .illo [fill="#dce7c6"],
+[data-theme="winter"] .illo [fill="#e5d3bf"] { fill: #e3ebf2; }
+[data-theme="winter"] .illo [fill="#d9d5e9"] { fill: #dde5f1; }
+[data-theme="winter"] .illo [fill="#a9c0ad"] { fill: #c3d3df; }
+[data-theme="winter"] .illo [fill="#7a9a84"] { fill: #93aabd; }
+[data-theme="winter"] .illo [fill="#91aa96"] { fill: #9fb5c7; }
+[data-theme="winter"] .illo [fill="#e4eadf"] { fill: #e6edf3; }
+[data-theme="winter"] .illo [fill="#bdcbb7"],
+[data-theme="winter"] .illo [fill="#ced6ca"],
+[data-theme="winter"] .illo [fill="#b2bead"] { fill: #d3dde6; }
+[data-theme="winter"] .illo [fill="#82917f"],
+[data-theme="winter"] .illo [fill="#716b9e"],
+[data-theme="winter"] .illo [fill="#77728e"] { fill: #6b7f98; }
+
+/* Light snow falling over the home hero's picture. Each layer moves by whole tiles, so the loop
+   has no jump. It stands still for people whose device asks for less motion. */
+[data-theme="winter"] .hero .illo { position: relative; }
+[data-theme="winter"] .hero .illo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(255, 255, 255, .8) 0 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, .65) 0 1px, transparent 1.5px);
+  background-size: 140px 140px, 90px 90px, 60px 60px;
+  background-position: 0 0, 40px 60px, 20px 30px;
+  animation: winter-snow 18s linear infinite;
+}
+@keyframes winter-snow {
+  to { background-position: 0 140px, 130px 240px, 20px 210px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="winter"] .hero .illo::after { animation: none; }
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BRAND_MARK } from "@/lib/theme";
 
 // The year is set when the site is built, and every save in Keystatic rebuilds it.
 export default function Footer() {
@@ -7,7 +8,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-top">
           <Link className="brand" href="/">
-            <span className="star">✦</span>
+            <span className="star" aria-hidden="true">{BRAND_MARK}</span>
             <span className="word">signal</span>
           </Link>
           <nav className="footer-links" aria-label="Footer">
