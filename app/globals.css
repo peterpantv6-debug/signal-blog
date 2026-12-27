@@ -113,6 +113,10 @@ main:focus { outline: none; }
 .hero-copy h1 { font-size: 68px; line-height: 73px; letter-spacing: -2.8px; font-weight: 700; }
 .hero-copy p { font-size: 19px; line-height: 30px; color: var(--muted); max-width: 500px; }
 .hero .illo { width: 658px; }
+.hero .illo img { aspect-ratio: 658 / 500; }
+/* The newest post's title in the home hero: sized like the feature blocks, since titles run longer than the old tagline. */
+.hero-copy h1.hero-title { font-size: 50px; line-height: 56px; letter-spacing: -1.6px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 
 .feature .wrap { display: flex; align-items: center; gap: 72px; padding-top: 88px; padding-bottom: 88px; }
 .feature-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
@@ -230,7 +234,7 @@ a.filter, a.filter:hover { text-decoration: none; }
   .hero-copy h1 { font-size: 44px; line-height: 48px; letter-spacing: -1.6px; }
   /* Long eyebrow lines ("THE SIGNAL JOURNAL / ALL STORIES") wrap instead of running off a phone screen. */
   .eyebrow { white-space: pre-wrap; }
-  .feature-copy h2, .featured-copy h2 { font-size: 34px; line-height: 40px; letter-spacing: -1px; }
+  .feature-copy h2, .featured-copy h2, .hero-copy h1.hero-title { font-size: 34px; line-height: 40px; letter-spacing: -1px; }
   .index-head h1, .article-head h1 { font-size: 40px; line-height: 46px; letter-spacing: -1.4px; }
   .newsletter-intro h2 { font-size: 30px; line-height: 36px; }
   .footer-top, .footer-details { flex-direction: column; align-items: flex-start; gap: 20px; }
