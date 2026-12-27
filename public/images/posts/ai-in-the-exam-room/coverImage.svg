@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+  <rect width="1296" height="440" fill="#f9f8f3"/>
+  <path d="M200 90 h28 M214 76 v28" stroke="#c5bbed" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1080 330 h28 M1094 316 v28" stroke="#c5bbed" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="1060" cy="110" r="10" fill="none" stroke="#8e84bc" stroke-width="2"/>
+  <rect x="513" y="57" width="296" height="350" rx="18" fill="#c5bbed"/>
+  <rect x="500" y="44" width="296" height="350" rx="18" fill="#343941"/>
+  <rect x="524" y="84" width="248" height="290" rx="8" fill="#f9f8f3"/>
+  <rect x="592" y="30" width="112" height="36" rx="8" fill="#7f808c"/>
+  <circle cx="648" cy="48" r="6" fill="#343941"/>
+  <rect x="660" y="110" width="88" height="8" rx="4" fill="#8a9094"/>
+  <rect x="660" y="130" width="70" height="8" rx="4" fill="#8a9094"/>
+  <rect x="660" y="150" width="80" height="8" rx="4" fill="#8a9094"/>
+  <path d="M566 108 L588 172 L610 108" fill="none" stroke="#20242b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="566" cy="106" r="7" fill="#20242b"/>
+  <circle cx="610" cy="106" r="7" fill="#20242b"/>
+  <path d="M588 172 C588 230 700 200 724 252" fill="none" stroke="#20242b" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#8e84bc">
+    <rect x="548" y="294" width="8" height="20" rx="4"/>
+    <rect x="564" y="282" width="8" height="44" rx="4"/>
+    <rect x="580" y="270" width="8" height="68" rx="4"/>
+    <rect x="596" y="288" width="8" height="32" rx="4"/>
+    <rect x="612" y="262" width="8" height="84" rx="4"/>
+    <rect x="628" y="278" width="8" height="52" rx="4"/>
+    <rect x="644" y="290" width="8" height="28" rx="4"/>
+    <rect x="660" y="284" width="8" height="40" rx="4"/>
+    <rect x="676" y="296" width="8" height="16" rx="4"/>
+  </g>
+  <circle cx="730" cy="290" r="32" fill="#d8f26a" stroke="#20242b" stroke-width="6"/>
+  <circle cx="730" cy="290" r="12" fill="#20242b"/>
+  <text x="40" y="404" font-size="13" fill="#8e84bc" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="1">SIGNAL / 018</text>
+</svg>

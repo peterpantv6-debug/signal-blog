@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+  <rect width="1296" height="440" fill="#e7e3f5"/>
+  <g fill="none" stroke="#8e84bc" stroke-width="2">
+    <circle cx="640" cy="214" r="240"/>
+    <circle cx="640" cy="214" r="300"/>
+    <circle cx="640" cy="214" r="370"/>
+  </g>
+  <circle cx="648" cy="230" r="190" fill="#c5bbed"/>
+  <path d="M572 440V368C516 340 494 250 520 178C552 92 650 62 724 110C766 138 778 182 774 214L806 262C809 268 806 273 800 274L784 276L790 296L780 303L786 322C789 338 776 348 758 348L720 346L712 372V440Z" fill="#343941"/>
+  <circle cx="640" cy="210" r="56" fill="#d8f26a"/>
+  <circle cx="640" cy="210" r="20" fill="#343941"/>
+  <rect x="60" y="360" width="120" height="8" rx="4" fill="#d8f26a"/>
+  <rect x="60" y="380" width="80" height="8" rx="4" fill="#8e84bc"/>
+  <text x="60" y="64" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#343941">SIGNAL / 003</text>
+  <text x="1080" y="394" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#555b66">HUMAN FIRST</text>
+</svg>

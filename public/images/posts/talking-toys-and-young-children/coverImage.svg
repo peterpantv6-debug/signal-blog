@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+<rect width="1296" height="440" fill="#e7e3f5"/>
+<rect x="300" y="369" width="696" height="2" fill="#20242b"/>
+<circle cx="480" cy="124" r="32" fill="#20242b"/><circle cx="620" cy="124" r="32" fill="#20242b"/>
+<circle cx="480" cy="124" r="14" fill="#555b66"/><circle cx="620" cy="124" r="14" fill="#555b66"/>
+<rect x="433" y="143" width="234" height="226" rx="22" fill="#8e84bc"/>
+<rect x="420" y="130" width="234" height="226" rx="22" fill="#343941"/>
+<circle cx="537" cy="168" r="8" fill="#d8f26a"/>
+<circle cx="537" cy="262" r="68" fill="#20242b"/>
+<circle cx="537" cy="262" r="58" fill="none" stroke="#555b66" stroke-width="1.5"/>
+<circle cx="492" cy="247" r="3.5" fill="#8a9094"/>
+<circle cx="492" cy="262" r="3.5" fill="#8a9094"/>
+<circle cx="492" cy="277" r="3.5" fill="#8a9094"/>
+<circle cx="507" cy="232" r="3.5" fill="#8a9094"/>
+<circle cx="507" cy="247" r="3.5" fill="#8a9094"/>
+<circle cx="507" cy="262" r="3.5" fill="#8a9094"/>
+<circle cx="507" cy="277" r="3.5" fill="#8a9094"/>
+<circle cx="507" cy="292" r="3.5" fill="#8a9094"/>
+<circle cx="522" cy="217" r="3.5" fill="#8a9094"/>
+<circle cx="522" cy="232" r="3.5" fill="#8a9094"/>
+<circle cx="522" cy="247" r="3.5" fill="#8a9094"/>
+<circle cx="522" cy="262" r="3.5" fill="#8a9094"/>
+<circle cx="522" cy="277" r="3.5" fill="#8a9094"/>
+<circle cx="522" cy="292" r="3.5" fill="#8a9094"/>
+<circle cx="522" cy="307" r="3.5" fill="#8a9094"/>
+<circle cx="537" cy="217" r="3.5" fill="#8a9094"/>
+<circle cx="537" cy="232" r="3.5" fill="#8a9094"/>
+<circle cx="537" cy="247" r="3.5" fill="#8a9094"/>
+<circle cx="537" cy="262" r="3.5" fill="#8a9094"/>
+<circle cx="537" cy="277" r="3.5" fill="#8a9094"/>
+<circle cx="537" cy="292" r="3.5" fill="#8a9094"/>
+<circle cx="537" cy="307" r="3.5" fill="#8a9094"/>
+<circle cx="552" cy="217" r="3.5" fill="#8a9094"/>
+<circle cx="552" cy="232" r="3.5" fill="#8a9094"/>
+<circle cx="552" cy="247" r="3.5" fill="#8a9094"/>
+<circle cx="552" cy="262" r="3.5" fill="#8a9094"/>
+<circle cx="552" cy="277" r="3.5" fill="#8a9094"/>
+<circle cx="552" cy="292" r="3.5" fill="#8a9094"/>
+<circle cx="552" cy="307" r="3.5" fill="#8a9094"/>
+<circle cx="567" cy="232" r="3.5" fill="#8a9094"/>
+<circle cx="567" cy="247" r="3.5" fill="#8a9094"/>
+<circle cx="567" cy="262" r="3.5" fill="#8a9094"/>
+<circle cx="567" cy="277" r="3.5" fill="#8a9094"/>
+<circle cx="567" cy="292" r="3.5" fill="#8a9094"/>
+<circle cx="582" cy="247" r="3.5" fill="#8a9094"/>
+<circle cx="582" cy="262" r="3.5" fill="#8a9094"/>
+<circle cx="582" cy="277" r="3.5" fill="#8a9094"/>
+<rect x="713" y="252" width="130" height="117" rx="10" fill="#20242b" opacity="1"/>
+<rect x="700" y="239" width="130" height="130" rx="10" fill="#d8f26a"/>
+<rect x="724" y="263" width="82" height="82" rx="6" fill="none" stroke="#20242b" stroke-width="2"/>
+<rect x="731" y="159" width="80" height="80" rx="8" fill="#c5bbed"/>
+<circle cx="771" cy="199" r="18" fill="none" stroke="#20242b" stroke-width="2"/>
+<circle cx="190" cy="300" r="8" fill="#20242b"/><circle cx="1110" cy="120" r="10" fill="#d8f26a"/><circle cx="1150" cy="160" r="6" fill="none" stroke="#8e84bc" stroke-width="1.5"/>
+<text x="40" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b">SIGNAL / 021</text>
+<text x="1256" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b" text-anchor="end">TOY BOX</text>
+</svg>

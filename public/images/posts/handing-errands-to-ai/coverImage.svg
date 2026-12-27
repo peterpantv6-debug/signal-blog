@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+<rect width="1296" height="440" fill="#343941"/>
+<rect x="80" y="0" width="1" height="440" fill="#3f444c"/><rect x="160" y="0" width="1" height="440" fill="#3f444c"/><rect x="240" y="0" width="1" height="440" fill="#3f444c"/><rect x="320" y="0" width="1" height="440" fill="#3f444c"/><rect x="400" y="0" width="1" height="440" fill="#3f444c"/><rect x="480" y="0" width="1" height="440" fill="#3f444c"/><rect x="560" y="0" width="1" height="440" fill="#3f444c"/><rect x="640" y="0" width="1" height="440" fill="#3f444c"/><rect x="720" y="0" width="1" height="440" fill="#3f444c"/><rect x="800" y="0" width="1" height="440" fill="#3f444c"/><rect x="880" y="0" width="1" height="440" fill="#3f444c"/><rect x="960" y="0" width="1" height="440" fill="#3f444c"/><rect x="1040" y="0" width="1" height="440" fill="#3f444c"/><rect x="1120" y="0" width="1" height="440" fill="#3f444c"/><rect x="1200" y="0" width="1" height="440" fill="#3f444c"/><rect x="1280" y="0" width="1" height="440" fill="#3f444c"/><rect x="0" y="80" width="1296" height="1" fill="#3f444c"/><rect x="0" y="160" width="1296" height="1" fill="#3f444c"/><rect x="0" y="240" width="1296" height="1" fill="#3f444c"/><rect x="0" y="320" width="1296" height="1" fill="#3f444c"/><rect x="0" y="400" width="1296" height="1" fill="#3f444c"/>
+<rect x="413" y="73" width="230" height="300" rx="18" fill="#8e84bc"/>
+<rect x="400" y="60" width="230" height="300" rx="18" fill="#f9f8f3"/>
+<rect x="428" y="84" width="90" height="8" rx="4" fill="#7f808c"/>
+<rect x="428" y="122" width="30" height="30" rx="8" fill="#d8f26a"/>
+<path d="M436 137 l6 7 l11 -13" fill="none" stroke="#20242b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="474" y="133" width="122" height="8" rx="4" fill="#555b66"/>
+<rect x="429" y="183" width="28" height="28" rx="8" fill="none" stroke="#8a9094" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="474" y="193" width="122" height="8" rx="4" fill="#e7e3f5"/>
+<rect x="428" y="242" width="30" height="30" rx="8" fill="#d8f26a"/>
+<path d="M436 257 l6 7 l11 -13" fill="none" stroke="#20242b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="474" y="253" width="122" height="8" rx="4" fill="#555b66"/>
+<rect x="429" y="303" width="28" height="28" rx="8" fill="none" stroke="#8a9094" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="474" y="313" width="122" height="8" rx="4" fill="#e7e3f5"/>
+<path d="M640 200 C 700 200 720 240 800 240 L 880 240" fill="none" stroke="#d8f26a" stroke-width="3" stroke-linecap="round"/>
+<path d="M872 228 L896 240 L872 252 Z" fill="#d8f26a"/>
+<rect x="660" y="178" width="74" height="22" rx="11" fill="#c5bbed"/><rect x="670" y="186" width="6" height="6" rx="2" fill="#20242b"/>
+<rect x="754" y="252" width="74" height="22" rx="11" fill="#c5bbed"/><rect x="764" y="260" width="6" height="6" rx="2" fill="#20242b"/>
+<circle cx="845" cy="140" r="5" fill="#8e84bc"/><circle cx="870" cy="120" r="3" fill="#8e84bc"/>
+<text x="40" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#8a9094">SIGNAL / ERRANDS</text>
+<text x="1256" y="404" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#8a9094">LAST CLICK</text>
+</svg>

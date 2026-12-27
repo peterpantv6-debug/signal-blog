@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+  <rect width="1296" height="440" fill="#20242b"/>
+  <g stroke="#3f444c" stroke-width="1">
+    <path d="M80 0V440M160 0V440M240 0V440M320 0V440M400 0V440M480 0V440M560 0V440M640 0V440M720 0V440M800 0V440M880 0V440M960 0V440M1040 0V440M1120 0V440M1200 0V440M1280 0V440"/>
+    <path d="M0 80H1296M0 160H1296M0 240H1296M0 320H1296M0 400H1296"/>
+  </g>
+  <rect x="413" y="73" width="300" height="320" rx="14" fill="#8e84bc"/>
+  <rect x="400" y="60" width="300" height="320" rx="14" fill="#f9f8f3"/>
+  <g fill="#20242b">
+    <circle cx="440" cy="60" r="7"/><circle cx="480" cy="60" r="7"/><circle cx="520" cy="60" r="7"/><circle cx="560" cy="60" r="7"/><circle cx="600" cy="60" r="7"/><circle cx="640" cy="60" r="7"/><circle cx="680" cy="60" r="7"/>
+  </g>
+  <g fill="none" stroke="#343941" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M440 210c18-48 62-74 98-58s34 64 0 78-58-22-30-50"/>
+    <path d="M572 186c24-10 52-6 76 8"/>
+    <path d="M636 180l14 15-19 8"/>
+  </g>
+  <circle cx="640" cy="250" r="22" fill="none" stroke="#7f808c" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="436" y="290" width="150" height="8" rx="4" fill="#7f808c"/>
+  <rect x="436" y="314" width="214" height="8" rx="4" fill="#c5bbed"/>
+  <rect x="436" y="338" width="110" height="8" rx="4" fill="#c5bbed"/>
+  <rect x="736" y="110" width="176" height="112" rx="20" fill="#d8f26a"/>
+  <path d="M760 214l-14 44 52-36z" fill="#d8f26a"/>
+  <circle cx="790" cy="166" r="9" fill="#20242b"/>
+  <circle cx="824" cy="166" r="9" fill="#20242b"/>
+  <circle cx="858" cy="166" r="9" fill="#20242b"/>
+  <rect x="772" y="270" width="120" height="64" rx="16" fill="none" stroke="#c5bbed" stroke-width="2"/>
+  <rect x="792" y="296" width="80" height="8" rx="4" fill="#c5bbed"/>
+  <text x="60" y="56" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#c5bbed">SIGNAL / 015</text>
+  <text x="1060" y="394" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#8a9094">THINK FIRST</text>
+</svg>

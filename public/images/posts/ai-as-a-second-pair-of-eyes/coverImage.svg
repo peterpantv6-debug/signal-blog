@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+<rect width="1296" height="440" fill="#e7e3f5"/>
+<circle cx="200" cy="120" r="6" fill="#c5bbed"/><circle cx="240" cy="300" r="10" fill="none" stroke="#b5a9e1" stroke-width="2"/><circle cx="1110" cy="330" r="6" fill="#c5bbed"/>
+<rect x="463" y="53" width="190" height="350" rx="26" fill="#b5a9e1"/>
+<rect x="450" y="40" width="190" height="350" rx="26" fill="#20242b"/>
+<rect x="464" y="62" width="162" height="306" rx="14" fill="#343941"/>
+<path d="M484 116 L484 92 L508 92" fill="none" stroke="#d8f26a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M606 116 L606 92 L582 92" fill="none" stroke="#d8f26a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484 314 L484 338 L508 338" fill="none" stroke="#d8f26a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M606 314 L606 338 L582 338" fill="none" stroke="#d8f26a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508" y="172" width="64" height="80" rx="8" fill="#f9f8f3"/>
+<path d="M572 188 h10 a16 16 0 0 1 0 40 h-10" fill="none" stroke="#f9f8f3" stroke-width="7"/>
+<rect x="500" y="250" width="80" height="8" rx="4" fill="#7f808c"/>
+<path d="M528 162 c-8 -6 8 -12 0 -20 M548 162 c-8 -6 8 -12 0 -20" fill="none" stroke="#8a9094" stroke-width="2" stroke-linecap="round"/>
+<rect x="690" y="200" width="12" height="30" rx="6" fill="#8e84bc"/>
+<rect x="712" y="185" width="12" height="60" rx="6" fill="#8e84bc"/>
+<rect x="734" y="167" width="12" height="96" rx="6" fill="#8e84bc"/>
+<rect x="756" y="145" width="12" height="140" rx="6" fill="#d8f26a"/>
+<rect x="778" y="160" width="12" height="110" rx="6" fill="#8e84bc"/>
+<rect x="800" y="178" width="12" height="74" rx="6" fill="#8e84bc"/>
+<rect x="822" y="155" width="12" height="120" rx="6" fill="#d8f26a"/>
+<rect x="844" y="173" width="12" height="84" rx="6" fill="#8e84bc"/>
+<rect x="866" y="191" width="12" height="48" rx="6" fill="#8e84bc"/>
+<rect x="888" y="202" width="12" height="26" rx="6" fill="#8e84bc"/>
+<text x="40" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#555b66">SIGNAL / DESCRIBE</text>
+<text x="1256" y="404" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#555b66">READ ALOUD</text>
+</svg>
