@@ -314,3 +314,38 @@ a.filter, a.filter:hover { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   [data-theme="winter"] .hero .illo::after { animation: none; }
 }
+
+/* ---------- Holiday touches (Christmas and New Year) ----------
+   On while lib/theme.ts has HOLIDAYS on (winter theme plus SHOW_HOLIDAYS). Decorations only:
+   the lights and sparkles carry no text, and they stand still for people who ask for less motion. */
+.holiday-banner { background: var(--ink-2); color: var(--paper); }
+.holiday-banner p { font-size: 13px; font-weight: 600; line-height: 18px; text-align: center; padding-top: 9px; padding-bottom: 9px; }
+.footer-details .holiday-wish { color: var(--lime); font-weight: 600; }
+
+/* A string of lights hanging from the bottom of the nav. */
+[data-holidays] .nav { position: relative; }
+[data-holidays] .nav::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 12px; z-index: 1; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15px 6px, #d64545 0 3.5px, transparent 4px),
+    radial-gradient(circle at 45px 6px, #2f8f5b 0 3.5px, transparent 4px),
+    radial-gradient(circle at 75px 6px, #e8b931 0 3.5px, transparent 4px),
+    radial-gradient(circle at 105px 6px, #8fd3f4 0 3.5px, transparent 4px);
+  background-size: 120px 12px;
+  animation: holiday-twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes holiday-twinkle { from { opacity: 1; } to { opacity: .6; } }
+
+/* Gold sparkles for the new year, mixed into the home hero's snow. */
+[data-holidays] .hero .illo::after {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(255, 255, 255, .8) 0 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(232, 185, 49, .9) 0 1.5px, transparent 2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-holidays] .nav::after { animation: none; }
+}
+@media (max-width: 640px) {
+  .holiday-banner p { font-size: 12px; }
+}

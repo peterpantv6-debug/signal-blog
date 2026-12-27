@@ -9,6 +9,17 @@ export const SITE_THEME = "winter" as SiteTheme;
 
 const isWinter = SITE_THEME === "winter";
 
+// Christmas and New Year touches on top of winter: a greeting strip above the nav, a string of
+// lights under it, gold sparkles in the home hero's snow and a greeting in the footer.
+// Set to false after the holidays to keep plain winter. They never show with "original".
+const SHOW_HOLIDAYS = true;
+export const HOLIDAYS = isWinter && SHOW_HOLIDAYS;
+
+// The year the greeting looks ahead to: next year in December, this year in January.
+export function greetingYear(now = new Date()) {
+  return now.getUTCMonth() === 11 ? now.getUTCFullYear() + 1 : now.getUTCFullYear();
+}
+
 // The logo mark in the nav and footer. U+FE0E keeps the snowflake as text, not an emoji.
 export const BRAND_MARK = isWinter ? "\u2744\uFE0E" : "\u2726";
 

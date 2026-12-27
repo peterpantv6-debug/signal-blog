@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { SITE_THEME } from "@/lib/theme";
+import { HOLIDAYS, SITE_THEME, greetingYear } from "@/lib/theme";
 import { FEED_TYPES, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
@@ -26,9 +26,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // data-theme picks the look (winter or original). See lib/theme.ts to switch back.
   return (
-    <html lang="en" className={inter.variable} data-theme={SITE_THEME}>
+    <html lang="en" className={inter.variable} data-theme={SITE_THEME} data-holidays={HOLIDAYS ? "on" : undefined}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
+        {HOLIDAYS && (
+          <div className="holiday-banner">
+            <p className="wrap">{`Happy holidays from Signal, and here's to a bright ${greetingYear()}.`}</p>
+          </div>
+        )}
         <Nav />
         {/* The newsletter signup (components/Newsletter.tsx) is hidden until it is
             connected to a mailing-list service. See README, "Newsletter". */}

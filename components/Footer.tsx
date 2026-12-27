@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND_MARK } from "@/lib/theme";
+import { BRAND_MARK, HOLIDAYS, greetingYear } from "@/lib/theme";
 
 // The year is set when the site is built, and every save in Keystatic rebuilds it.
 export default function Footer() {
@@ -18,6 +18,7 @@ export default function Footer() {
         </div>
         <div className="footer-details">
           <p>{`© ${new Date().getFullYear()} Signal Journal. Made for curious minds.`}</p>
+          {HOLIDAYS && <p className="holiday-wish">{`Merry Christmas and happy ${greetingYear()}.`}</p>}
         </div>
       </div>
     </footer>
