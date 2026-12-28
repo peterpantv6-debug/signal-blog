@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { HOLIDAYS, SITE_THEME, greetingYear } from "@/lib/theme";
@@ -42,6 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Vercel Web Analytics: privacy-friendly page views, no cookies. Only sends data
             on Vercel deployments; does nothing in local dev. Admin pages (/keystatic) aren't tracked. */}
         <Analytics />
+        {/* Vercel Speed Insights: real visitors' page-load scores (Core Web Vitals). Like Analytics,
+            it only sends data on Vercel deployments and needs Speed Insights turned on for the project. */}
+        <SpeedInsights />
       </body>
     </html>
   );
