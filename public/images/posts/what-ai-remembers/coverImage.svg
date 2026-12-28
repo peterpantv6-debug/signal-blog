@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+<rect width="1296" height="440" fill="#f9f8f3"/>
+<rect x="300" y="372" width="696" height="2" fill="#20242b"/>
+<path d="M530 186 C 580 186 590 130 640 140 S 690 176 704 176" fill="none" stroke="#8e84bc" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+<path d="M530 236 C 580 236 596 296 646 286 S 690 250 704 250" fill="none" stroke="#8e84bc" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+<rect x="374" y="122" width="176" height="150" rx="28" fill="#20242b"/><path d="M406 262 L396 318 L456 266 Z" fill="#20242b"/>
+<rect x="364" y="112" width="176" height="150" rx="28" fill="#d8f26a"/><path d="M396 252 L386 308 L446 256 Z" fill="#d8f26a"/>
+<circle cx="412" cy="187" r="11" fill="#20242b"/><circle cx="452" cy="187" r="11" fill="#20242b"/><circle cx="492" cy="187" r="11" fill="#20242b"/>
+<g transform="rotate(-8 640 140)"><rect x="610" y="120" width="60" height="42" rx="6" fill="#ffffff" stroke="#20242b" stroke-width="3"/><rect x="622" y="132" width="36" height="5" rx="2.5" fill="#7f808c"/><rect x="622" y="144" width="24" height="5" rx="2.5" fill="#7f808c"/></g>
+<g transform="rotate(7 646 286)"><rect x="616" y="265" width="60" height="42" rx="6" fill="#ffffff" stroke="#20242b" stroke-width="3"/><path d="M646 297 C 632 287 630 277 638 274 C 642 272 645 275 646 278 C 647 275 650 272 654 274 C 662 277 660 287 646 297 Z" fill="#8e84bc"/></g>
+<rect x="722" y="64" width="210" height="308" rx="16" fill="#8e84bc"/>
+<rect x="712" y="56" width="210" height="316" rx="16" fill="#20242b"/>
+<circle cx="712" cy="96" r="9" fill="#f9f8f3" stroke="#20242b" stroke-width="4"/>
+<circle cx="712" cy="164" r="9" fill="#f9f8f3" stroke="#20242b" stroke-width="4"/>
+<circle cx="712" cy="232" r="9" fill="#f9f8f3" stroke="#20242b" stroke-width="4"/>
+<circle cx="712" cy="300" r="9" fill="#f9f8f3" stroke="#20242b" stroke-width="4"/>
+<rect x="740" y="80" width="160" height="44" rx="8" fill="#343941"/><circle cx="760" cy="102" r="6" fill="#d8f26a"/><rect x="778" y="96" width="96" height="6" rx="3" fill="#7f808c"/><rect x="778" y="108" width="60" height="5" rx="2.5" fill="#55596a"/>
+<rect x="740" y="136" width="160" height="44" rx="8" fill="#343941"/><circle cx="760" cy="158" r="6" fill="#d8f26a"/><rect x="778" y="152" width="80" height="6" rx="3" fill="#7f808c"/><rect x="778" y="164" width="104" height="5" rx="2.5" fill="#55596a"/>
+<rect x="740" y="192" width="160" height="44" rx="8" fill="#343941"/><path d="M760 222 C 750 215 748 208 754 206 C 757 205 759 207 760 209 C 761 207 763 205 766 206 C 772 208 770 215 760 222 Z" fill="#c5bbed"/><rect x="778" y="208" width="100" height="6" rx="3" fill="#7f808c"/><rect x="778" y="220" width="70" height="5" rx="2.5" fill="#55596a"/>
+<rect x="740" y="248" width="160" height="44" rx="8" fill="#343941"/><circle cx="760" cy="270" r="6" fill="#d8f26a"/><rect x="778" y="264" width="90" height="6" rx="3" fill="#7f808c"/><rect x="778" y="276" width="50" height="5" rx="2.5" fill="#55596a"/>
+<rect x="741" y="305" width="158" height="42" rx="8" fill="none" stroke="#7f808c" stroke-width="2" stroke-dasharray="6 6"/><circle cx="760" cy="326" r="6" fill="none" stroke="#7f808c" stroke-width="2"/><rect x="778" y="322" width="70" height="6" rx="3" fill="#41454e"/>
+<g transform="rotate(-24 968 300)"><rect x="928" y="282" width="84" height="36" rx="8" fill="#c5bbed" stroke="#20242b" stroke-width="3"/><rect x="928" y="282" width="34" height="36" rx="8" fill="#d8f26a" stroke="#20242b" stroke-width="3"/></g>
+<circle cx="196" cy="120" r="6" fill="#c5bbed"/><circle cx="236" cy="296" r="9" fill="none" stroke="#c5bbed" stroke-width="2"/><circle cx="1090" cy="116" r="10" fill="#d8f26a"/><circle cx="1130" cy="156" r="6" fill="none" stroke="#8e84bc" stroke-width="2"/>
+<text x="40" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b">SIGNAL / MEMORY</text>
+<text x="1256" y="404" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b">WHAT IT KEEPS</text>
+</svg>
