@@ -172,7 +172,7 @@ test("search finds a story by a word from its title", async ({ page }) => {
   await expect(page.getByText("No stories match that yet.")).toBeVisible();
 });
 
-test("Topics opens its own page from the menu, with the latest stories on each topic", async ({ page }) => {
+test("Topics opens its own page from the menu, with the topic filters", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Primary" });
   await nav.getByRole("link", { name: "Topics" }).click();
@@ -182,17 +182,21 @@ test("Topics opens its own page from the menu, with the latest stories on each t
   await expect(nav.getByRole("link", { name: "Stories" })).not.toHaveAttribute("aria-current", "page");
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
-  // Every topic shown has one to three stories, and links to its own page.
-  const groups = page.locator(".topic-group");
-  expect(await groups.count()).toBeGreaterThan(0);
-  for (const group of await groups.all()) {
-    const cards = await group.locator(".card").count();
-    expect(cards).toBeGreaterThan(0);
-    expect(cards).toBeLessThanOrEqual(3);
-  }
-  await groups.first().getByRole("link", { name: /^See all in/ }).click();
-  await expect(page).toHaveURL(/\/topics\/[a-z]+$/);
+  // Picking a topic filters the list in place and keeps the choice in the address.
+  const cards = page.locator(".latest .card");
+  const total = await cards.count();
+  expect(total).toBeGreaterThan(0);
+  const digital = page.getByRole("button", { name: "Digital life" });
+  await digital.click();
+  await expect(page).toHaveURL(/\/topics\?topic=digital$/);
+  await expect(digital).toHaveAttribute("aria-pressed", "true");
+  expect(await cards.count()).toBeLessThan(total);
+  await page.reload();
+  await expect(digital).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await expect(cards).toHaveCount(total);
 
+  await page.goto("/");
   await page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Topics" }).click();
   await expect(page).toHaveURL(/\/topics$/);
 });
