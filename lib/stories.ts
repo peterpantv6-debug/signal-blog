@@ -62,8 +62,8 @@ export const topicHref = (topic: Topic) => `/topics/${topic}`;
 export const storyHref = (slug: string) => `/stories/${slug}`;
 
 /**
- * Every published post, newest first. The home page lists them all in this order (a post with the
- * Featured box ticked goes first); the stories page features the first one.
+ * Every published post, newest first. The stories page features the first one; the home page puts
+ * a post with the Featured box ticked ahead of them (homeStories, below).
  */
 export const featuredStories = (stories: Story[]) =>
   [...stories].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.slug.localeCompare(b.slug));
@@ -86,3 +86,22 @@ export function formatDate(date: string): string {
 /** The revision date, only when it is a real date later than the published date. */
 export const revisedDate = (story: Pick<Story, "publishedDate" | "updatedDate">) =>
   formatDate(story.updatedDate) && story.updatedDate > story.publishedDate ? story.updatedDate : "";
+
+/** How many posts follow the feature post on the home page at first, and how many each scroll adds. */
+export const HOME_BATCH = 4;
+
+/** With more posts than this, the home page stops loading by itself after HOME_AUTO_BATCHES batches
+ *  and shows a "Load more" button, so readers can still reach the footer. */
+export const HOME_AUTO_LIMIT = 40;
+export const HOME_AUTO_BATCHES = 3;
+
+/**
+ * The home page order: the post with the Featured box ticked (the newest, if several are), then the
+ * rest, newest first. With none ticked, the newest post leads. Used by the home page and by
+ * /home-feed.json, so both always agree.
+ */
+export function homeStories(stories: Story[]): { featured: Story | undefined; ordered: Story[] } {
+  const sorted = featuredStories(stories);
+  const featured = sorted.find((story) => story.featured);
+  return { featured, ordered: featured ? [featured, ...sorted.filter((story) => story !== featured)] : sorted };
+}
