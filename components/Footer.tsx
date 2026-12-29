@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND_MARK, HOLIDAYS, greetingYear } from "@/lib/theme";
+import StoriesLink from "./StoriesLink";
 
 // The year is set when the site is built, and every save in Keystatic rebuilds it.
 export default function Footer() {
@@ -12,8 +13,8 @@ export default function Footer() {
             <span className="word">signal</span>
           </Link>
           <nav className="footer-links" aria-label="Footer">
-            <Link href="/stories">Stories</Link>
-            <Link href="/stories#latest">Topics</Link>
+            <StoriesLink to="top">Stories</StoriesLink>
+            <StoriesLink to="topics">Topics</StoriesLink>
           </nav>
         </div>
         <div className="footer-details">

@@ -46,7 +46,7 @@ export default async function StoriesPage() {
         </section>
       )}
 
-      <section className="latest" id="latest">
+      <section className="latest story-index" id="latest">
         <div className="wrap">
           <StoryGrid stories={stories} />
         </div>

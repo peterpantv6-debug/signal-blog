@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { TOPICS, type Story, type Topic } from "@/lib/stories";
 import StoryCard from "./StoryCard";
@@ -13,23 +13,37 @@ function Grid({ stories, filter, onPick }: { stories: Story[]; filter: Filter; o
   const shown = stories.filter((s) => filter === "all" || s.topic === filter);
   const label = filter === "all" ? "ALL STORIES" : (TOPICS.find((t) => t.key === filter)?.label ?? filter).toUpperCase();
 
+  const bar = useRef<HTMLDivElement>(null);
+  const cards = useRef<HTMLDivElement>(null);
+
+  function pick(next: Filter, button: HTMLButtonElement) {
+    onPick?.(next);
+    // On a phone the topics are one sideways-scrolling row: keep the chosen one in view.
+    button.scrollIntoView({ block: "nearest", inline: "nearest" });
+    // Partway down the list, start the new topic from its first story, just under the pinned bar.
+    if (bar.current && cards.current && cards.current.getBoundingClientRect().top < bar.current.getBoundingClientRect().bottom) {
+      cards.current.scrollIntoView();
+    }
+  }
+
   return (
     <>
       <div className="section-head">
         <h2>Latest stories</h2>
         <p className="eyebrow">{`${label}   /   ${String(shown.length).padStart(2, "0")}`}</p>
       </div>
-      <div className="filters" role="group" aria-label="Filter by topic">
+      <div ref={bar} className="filters topic-bar" role="group" aria-label="Filter by topic">
         {TOPICS.map((t) => (
-          <button key={t.key} type="button" className="filter" aria-pressed={filter === t.key} onClick={() => onPick?.(t.key)}>
+          <button key={t.key} type="button" className="filter" aria-pressed={filter === t.key} onClick={(e) => pick(t.key, e.currentTarget)}>
             {t.label}
           </button>
         ))}
       </div>
-      <div className="cards">
+      <div ref={cards} className="cards">
         {shown.map((s) => (
           <StoryCard key={s.slug} story={s} />
         ))}
+        {shown.length === 0 && <p>No stories on this topic yet.</p>}
       </div>
     </>
   );

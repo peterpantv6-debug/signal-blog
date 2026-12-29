@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BRAND_MARK } from "@/lib/theme";
+import StoriesLink from "./StoriesLink";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -17,8 +18,8 @@ export default function Nav() {
           <span className="word">signal</span>
         </Link>
         <nav className="nav-links" aria-label="Primary">
-          <Link href="/stories" aria-current={onStories ? "page" : undefined}>Stories</Link>
-          <Link href="/stories#latest" aria-current={onTopics ? "page" : undefined}>Topics</Link>
+          <StoriesLink to="top" current={onStories}>Stories</StoriesLink>
+          <StoriesLink to="topics" current={onTopics}>Topics</StoriesLink>
           <Link href="/search" aria-current={pathname === "/search" ? "page" : undefined}>Search</Link>
         </nav>
       </div>

@@ -160,6 +160,12 @@ main:focus { outline: none; }
 .filter[aria-pressed="true"], .filter[aria-current="page"] { background: var(--ink); color: #fff; }
 a.filter, a.filter:hover { text-decoration: none; }
 .latest .cards { row-gap: 34px; }
+/* /stories: the topic buttons stay at the top of the screen while the stories scroll under them.
+   The list area is always at least a screen tall, so a topic with few stories doesn't make the page jump. */
+.story-index .wrap { min-height: 100vh; }
+.topic-bar { position: sticky; top: 0; z-index: 2; background: var(--sand); margin: -14px calc(-1 * var(--gutter)); padding: 14px var(--gutter); }
+.story-index .cards { overflow-anchor: none; }
+.story-index .cards, .story-index .cards a { scroll-margin-top: 84px; }
 
 /* Search page: one large box on the sand band, results as the usual cards */
 .search-form { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
@@ -230,6 +236,8 @@ a.filter, a.filter:hover { text-decoration: none; }
 @media (max-width: 640px) {
   :root { --gutter: 20px; }
   .cards { grid-template-columns: 1fr; }
+  .topic-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .topic-bar .filter { flex-shrink: 0; }
   .hero-copy h1 { font-size: 44px; line-height: 48px; letter-spacing: -1.6px; }
   /* Long eyebrow lines ("THE SIGNAL JOURNAL / ALL STORIES") wrap instead of running off a phone screen. */
   .eyebrow { white-space: pre-wrap; }
