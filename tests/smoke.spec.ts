@@ -103,6 +103,28 @@ test("stories page lists posts and the topic filter is linkable", async ({ page 
   await expect(page.getByRole("button", { name: "Artificial intelligence" })).toHaveAttribute("aria-pressed", "true");
 });
 
+test("Stories and Topics land in the right place however often they are clicked", async ({ page }) => {
+  await page.goto("/stories");
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  const listTop = () => page.locator("#latest").evaluate((el) => Math.abs(Math.round(el.getBoundingClientRect().top)));
+  const scrollY = () => page.evaluate(() => Math.round(window.scrollY));
+  const all = page.getByRole("button", { name: "All", exact: true });
+
+  for (const link of ["Topics", "Topics", "Stories", "Stories", "Topics", "Stories"]) {
+    // Leave a topic on and the page at the top, which used to stop the links from scrolling.
+    await page.getByRole("button", { name: "Digital life" }).click();
+    await expect(page).toHaveURL(/topic=digital/);
+    await nav.getByRole("link", { name: link }).click();
+    await expect(page).toHaveURL(link === "Topics" ? /\/stories#latest$/ : /\/stories$/);
+    await expect(all).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(link === "Topics" ? listTop : scrollY, link).toBe(0);
+    // The same link again, from somewhere else on the page.
+    await page.evaluate(() => window.scrollBy(0, 700));
+    await nav.getByRole("link", { name: link }).click();
+    await expect.poll(link === "Topics" ? listTop : scrollY, `${link} again`).toBe(0);
+  }
+});
+
 test("a story opens from its card with its own content", async ({ page }) => {
   await page.goto("/stories");
   const firstTitle = page.locator(".latest .card h3 a").first();
