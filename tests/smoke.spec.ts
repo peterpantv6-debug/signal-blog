@@ -1,10 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 // Each test opens one page the way a reader would. They use what is on the page
 // (the first story card, the nav links) rather than fixed post names, so adding or
 // removing posts doesn't break them.
 
-test("home page lists the posts newest first, each once, and the footer", async ({ page }) => {
+test("home page opens with the feature post and the latest 4, and the footer", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/Signal/);
@@ -12,9 +12,79 @@ test("home page lists the posts newest first, each once, and the footer", async 
   await expect(page.locator(".feature.home-lead")).toHaveCount(1);
   const titles = (await page.locator(".feature h2").allTextContents()).map((t) => t.trim());
   expect(titles.length).toBeGreaterThan(2);
+  expect(titles.length).toBeLessThanOrEqual(5);
   expect(new Set(titles).size).toBe(titles.length);
   await expect(page.locator(".feature .arrow-link").first()).toHaveAttribute("href", /^\/stories\/[a-z0-9-]+$/);
   await expect(page.locator("footer")).toContainText(`© ${new Date().getFullYear()}`);
+});
+
+type FeedStory = { slug: string; title: string };
+
+const blocks = (page: Page) => page.locator(".feature");
+
+/** Scrolls down a little at a time, like a reader, until the page shows `count` posts. */
+async function scrollUntil(page: Page, count: number) {
+  await expect(async () => {
+    await page.evaluate(() => window.scrollBy(0, 1200));
+    expect(await blocks(page).count()).toBe(count);
+  }).toPass({ intervals: [50], timeout: 15_000 });
+}
+
+test("scrolling the home page loads every post once, in order", async ({ page, request }) => {
+  const feed = (await (await request.get("/home-feed.json")).json()) as FeedStory[];
+  test.skip(feed.length <= 5 || feed.length > 40, "covered by the Load more test");
+  await page.goto("/");
+  await expect(blocks(page)).toHaveCount(5);
+  await scrollUntil(page, feed.length);
+  expect(await page.locator(".feature h2").allTextContents()).toEqual(feed.map((s) => s.title));
+  await expect(page.getByRole("button", { name: "Load more" })).toHaveCount(0);
+});
+
+test("Back from a story returns to the same place on the home page", async ({ page, request }) => {
+  const feed = (await (await request.get("/home-feed.json")).json()) as FeedStory[];
+  test.skip(feed.length < 9, "needs a second batch");
+  await page.goto("/");
+  await scrollUntil(page, Math.min(feed.length, 17));
+  const link = page.locator(".feature .arrow-link").nth(7);
+  await link.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`/stories/${feed[7].slug}$`));
+  await page.goBack();
+  await expect(link).toBeInViewport();
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(50);
+});
+
+test("a failed load on the home page offers Try again", async ({ page, request }) => {
+  const feed = (await (await request.get("/home-feed.json")).json()) as FeedStory[];
+  test.skip(feed.length <= 5, "nothing more to load");
+  await page.route("**/home-feed.json", (route) => route.abort());
+  await page.goto("/");
+  await page.locator(".home-more").scrollIntoViewIfNeeded();
+  const retry = page.getByRole("button", { name: "Try again" });
+  await expect(retry).toBeVisible();
+  await expect(blocks(page)).toHaveCount(5);
+  await page.unroute("**/home-feed.json");
+  await retry.click();
+  await expect(blocks(page).nth(5)).toBeVisible();
+  await expect(retry).toHaveCount(0);
+});
+
+test("past 40 posts, the home page switches to a Load more button", async ({ page, request }) => {
+  const feed = (await (await request.get("/home-feed.json")).json()) as FeedStory[];
+  test.skip(feed.length <= 5, "the page doesn't load the feed");
+  // Pad the real feed to 60 posts, so this works however many the blog has.
+  const extra = Array.from({ length: 60 }, (_, i) => ({ ...feed[feed.length - 1], slug: `extra-${i}`, title: `Extra ${i}` }));
+  await page.route("**/home-feed.json", (route) => route.fulfill({ json: [...feed, ...extra].slice(0, 60) }));
+  await page.goto("/");
+  await scrollUntil(page, 17); // 5, then 3 automatic batches of 4
+  const more = page.getByRole("button", { name: "Load more" });
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await expect(more).toBeVisible();
+  await expect(blocks(page)).toHaveCount(17);
+  await more.click();
+  await expect(blocks(page)).toHaveCount(21);
+  await expect(page.locator(".feature .arrow-link").nth(17)).toBeFocused();
 });
 
 test("stories page lists posts and the topic filter is linkable", async ({ page }) => {
