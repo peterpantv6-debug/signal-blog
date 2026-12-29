@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+<rect width="1296" height="440" fill="#f9f8f3"/>
+<rect x="300" y="372" width="696" height="2" fill="#20242b"/>
+<g transform="translate(648 372) scale(0.76) translate(-648 -372)">
+<path d="M430 352 C 470 352 470 300 512 300 S 556 250 598 250 S 640 198 682 198 S 724 146 768 146" fill="none" stroke="#8e84bc" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+<rect x="408" y="330" width="96" height="42" rx="6" fill="#20242b"/>
+<rect x="490" y="278" width="96" height="94" rx="6" fill="#343941"/>
+<rect x="572" y="226" width="96" height="146" rx="6" fill="#20242b"/>
+<rect x="654" y="174" width="96" height="198" rx="6" fill="#343941"/>
+<rect x="502" y="292" width="40" height="6" rx="3" fill="#7f808c"/>
+<rect x="584" y="240" width="52" height="6" rx="3" fill="#7f808c"/>
+<rect x="666" y="188" width="44" height="6" rx="3" fill="#7f808c"/>
+<circle cx="456" cy="314" r="12" fill="#d8f26a" stroke="#20242b" stroke-width="3"/>
+<rect x="747" y="58" width="4" height="116" rx="2" fill="#20242b"/>
+<path d="M751 62 L846 82 L751 106 Z" fill="#d8f26a" stroke="#20242b" stroke-width="3" stroke-linejoin="round"/>
+<rect x="842" y="182" width="176" height="130" rx="28" fill="#8e84bc"/><path d="M870 302 L858 350 L916 306 Z" fill="#8e84bc"/>
+<rect x="832" y="172" width="176" height="130" rx="28" fill="#20242b"/><path d="M860 292 L848 340 L906 296 Z" fill="#20242b"/>
+<rect x="858" y="202" width="124" height="8" rx="4" fill="#7f808c"/>
+<rect x="858" y="222" width="90" height="8" rx="4" fill="#55596a"/>
+<circle cx="866" cy="262" r="10" fill="#d8f26a"/><path d="M861 262 L865 266 L872 258" fill="none" stroke="#20242b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="886" y="258" width="70" height="8" rx="4" fill="#7f808c"/>
+<g transform="rotate(-8 340 150)"><rect x="276" y="104" width="128" height="96" rx="10" fill="#ffffff" stroke="#20242b" stroke-width="3"/><rect x="276" y="104" width="128" height="26" rx="10" fill="#c5bbed" stroke="#20242b" stroke-width="3"/><circle cx="300" cy="152" r="5" fill="#20242b"/><circle cx="322" cy="152" r="5" fill="#20242b"/><circle cx="344" cy="152" r="5" fill="#20242b"/><circle cx="366" cy="152" r="5" fill="#d8f26a" stroke="#20242b" stroke-width="2"/><circle cx="300" cy="176" r="5" fill="#7f808c"/><circle cx="322" cy="176" r="5" fill="#7f808c"/><circle cx="344" cy="176" r="5" fill="#7f808c"/></g>
+</g>
+<circle cx="196" cy="300" r="7" fill="#c5bbed"/><circle cx="1090" cy="116" r="10" fill="#d8f26a"/><circle cx="1130" cy="160" r="6" fill="none" stroke="#8e84bc" stroke-width="2"/><circle cx="236" cy="86" r="9" fill="none" stroke="#c5bbed" stroke-width="2"/>
+<text x="40" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b">SIGNAL / RESOLUTIONS</text>
+<text x="1256" y="404" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b">ONE STEP AT A TIME</text>
+</svg>
