@@ -18,6 +18,8 @@ npm run build && npm start   # production
 | --- | --- |
 | `/` | Signal / technology journal |
 | `/stories` | Signal / story index |
+| `/topics` | Every topic with its latest three stories |
+| `/topics/<topic>` | All the stories on one topic |
 | `/stories/<slug>` | Signal / article detail, one page per post in `content/posts` |
 
 ## Structure

@@ -160,6 +160,12 @@ main:focus { outline: none; }
 .filter[aria-pressed="true"], .filter[aria-current="page"] { background: var(--ink); color: #fff; }
 a.filter, a.filter:hover { text-decoration: none; }
 .latest .cards { row-gap: 34px; }
+.latest .topic-list { gap: 72px; }
+.topic-group { display: flex; flex-direction: column; gap: 24px; }
+.topic-group > .arrow-link { align-self: flex-start; }
+.topic-group .section-head { gap: 16px; }
+.topic-group .section-head .eyebrow { white-space: pre; }
+.topic-intro { max-width: 640px; font-size: 16px; line-height: 26px; color: var(--muted); }
 
 /* Search page: one large box on the sand band, results as the usual cards */
 .search-form { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }

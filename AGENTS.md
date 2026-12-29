@@ -34,6 +34,7 @@ The repo is linked to Vercel. **Every push to `main` deploys to the live site.**
 | `app/(site)/` | Public pages, sharing one layout (skip link, nav, footer, Inter font) |
 | `app/(site)/stories/[slug]/page.tsx` | One article page per post, built from `content/posts` at build time, with `BlogPosting` JSON-LD |
 | `app/(site)/search/page.tsx` | Search page. `components/Search.tsx` loads `/search-index.json` (`app/search-index.json/route.ts`) once and searches it in the browser; matching is in `lib/search.ts` |
+| `app/(site)/topics/page.tsx` | The Topics page (nav and footer link): each topic with its latest three posts; a topic with no published posts is left out |
 | `app/(site)/topics/[topic]/page.tsx` | One page per topic, listing that topic's posts, prebuilt; other `/topics/...` addresses are a 404 |
 | `app/(site)/not-found.tsx` | The site's 404 page. `app/(site)/[...missing]/` sends every unknown address to it (a plain `app/not-found.tsx` can't, because the site and Keystatic each have their own root layout) |
 | `app/keystatic/` | Keystatic admin UI, with its own root layout (no site chrome) |

@@ -135,7 +135,7 @@ test("nothing scrolls sideways on a phone-sized screen", async ({ page }) => {
   // Include one story, picked from the list so the test doesn't name a post.
   await page.goto("/stories");
   const story = await page.locator(".latest .card h3 a").first().getAttribute("href");
-  for (const path of ["/", "/stories", story ?? "/", "/this-page-does-not-exist"]) {
+  for (const path of ["/", "/stories", "/topics", story ?? "/", "/this-page-does-not-exist"]) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
@@ -170,6 +170,31 @@ test("search finds a story by a word from its title", async ({ page }) => {
   // A linked search shows its results straight away; nonsense finds nothing.
   await page.goto("/search?q=zzqxv");
   await expect(page.getByText("No stories match that yet.")).toBeVisible();
+});
+
+test("Topics opens its own page from the menu, with the latest stories on each topic", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  await nav.getByRole("link", { name: "Topics" }).click();
+  await expect(page).toHaveURL(/\/topics$/);
+  await expect(page).toHaveTitle("Topics — Signal");
+  await expect(nav.getByRole("link", { name: "Topics" })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Stories" })).not.toHaveAttribute("aria-current", "page");
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  // Every topic shown has one to three stories, and links to its own page.
+  const groups = page.locator(".topic-group");
+  expect(await groups.count()).toBeGreaterThan(0);
+  for (const group of await groups.all()) {
+    const cards = await group.locator(".card").count();
+    expect(cards).toBeGreaterThan(0);
+    expect(cards).toBeLessThanOrEqual(3);
+  }
+  await groups.first().getByRole("link", { name: /^See all in/ }).click();
+  await expect(page).toHaveURL(/\/topics\/[a-z]+$/);
+
+  await page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Topics" }).click();
+  await expect(page).toHaveURL(/\/topics$/);
 });
 
 test("a topic page lists only stories on that topic", async ({ page }) => {
