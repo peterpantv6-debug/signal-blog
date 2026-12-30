@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 440" width="1296" height="440">
+<rect width="1296" height="440" fill="#e7e3f5"/>
+<rect x="300" y="372" width="696" height="2" fill="#20242b"/>
+<g transform="translate(648 372) scale(0.8) translate(-648 -372)">
+<rect x="456" y="92" width="250" height="280" rx="14" fill="#8e84bc"/>
+<rect x="444" y="82" width="250" height="280" rx="14" fill="#20242b"/>
+<rect x="464" y="102" width="210" height="190" rx="6" fill="#343941"/>
+<circle cx="626" cy="142" r="18" fill="#d8f26a"/>
+<path d="M464 292 L524 206 L566 252 L604 196 L674 292 Z" fill="#7f808c"/>
+<path d="M524 206 L540 228 L516 236 Z" fill="#c5bbed"/>
+<rect x="464" y="308" width="120" height="8" rx="4" fill="#7f808c"/>
+<rect x="464" y="326" width="80" height="8" rx="4" fill="#55596a"/>
+<rect x="602" y="102" width="72" height="190" fill="#3f444c"/>
+<g fill="#55596a">
+<rect x="606" y="106" width="14" height="14"/><rect x="638" y="106" width="14" height="14"/>
+<rect x="622" y="122" width="14" height="14"/><rect x="654" y="122" width="14" height="14"/>
+<rect x="606" y="138" width="14" height="14"/><rect x="638" y="138" width="14" height="14"/>
+<rect x="622" y="154" width="14" height="14"/><rect x="654" y="154" width="14" height="14"/>
+<rect x="606" y="170" width="14" height="14"/><rect x="638" y="170" width="14" height="14"/>
+<rect x="622" y="186" width="14" height="14"/><rect x="654" y="186" width="14" height="14"/>
+<rect x="606" y="202" width="14" height="14"/><rect x="638" y="202" width="14" height="14"/>
+<rect x="622" y="218" width="14" height="14"/><rect x="654" y="218" width="14" height="14"/>
+<rect x="606" y="234" width="14" height="14"/><rect x="638" y="234" width="14" height="14"/>
+<rect x="622" y="250" width="14" height="14"/><rect x="654" y="250" width="14" height="14"/>
+<rect x="606" y="266" width="14" height="14"/><rect x="638" y="266" width="14" height="14"/>
+</g>
+<rect x="622" y="122" width="14" height="14" fill="#d8f26a"/>
+<circle cx="820" cy="196" r="74" fill="#f9f8f3" fill-opacity="0.55" stroke="#20242b" stroke-width="10"/>
+<path d="M792 196 L812 216 L850 176" fill="none" stroke="#8e84bc" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="866" y="250" width="26" height="104" rx="13" fill="#20242b" transform="rotate(-40 879 302)"/>
+<g transform="rotate(10 378 184)"><rect x="318" y="140" width="120" height="88" rx="10" fill="#ffffff" stroke="#20242b" stroke-width="3"/><circle cx="352" cy="184" r="16" fill="#c5bbed" stroke="#20242b" stroke-width="3"/><path d="M346 184 L351 189 L360 179" fill="none" stroke="#20242b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="378" y="172" width="44" height="7" rx="3.5" fill="#7f808c"/><rect x="378" y="188" width="30" height="7" rx="3.5" fill="#c5bbed"/></g>
+</g>
+<circle cx="196" cy="300" r="7" fill="#8e84bc"/><circle cx="1090" cy="116" r="10" fill="#d8f26a"/><circle cx="1130" cy="160" r="6" fill="none" stroke="#8e84bc" stroke-width="2"/><circle cx="236" cy="86" r="9" fill="none" stroke="#c5bbed" stroke-width="2"/>
+<text x="40" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b">SIGNAL / IMAGES</text>
+<text x="1256" y="404" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#20242b">LOOK TWICE</text>
+</svg>
