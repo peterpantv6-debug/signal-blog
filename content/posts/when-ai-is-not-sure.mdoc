@@ -1,0 +1,62 @@
+---
+title: Why we should want an AI that says "I'm not sure."
+draft: false
+featured: false
+summary: Chatbots rarely admit doubt, and we tend to like them better that way. New research suggests a well-placed "I'm not sure" can make us wiser users, if it's honest.
+category: PERSPECTIVES
+topic: ai
+minutes: 5
+publishedDate: 2026-12-31
+coverImage: /images/posts/when-ai-is-not-sure/coverImage.svg
+---
+Ask a good doctor something hard and you might hear, "I'm not certain, let's check." Ask most chatbots and you get a fluent, confident paragraph. One of those answers is more useful than it sounds, and it isn't the confident one.
+
+## Confidence by default
+
+Language models rarely hedge on their own. In a study from Stanford, USC, Carnegie Mellon and the Allen Institute for AI, researchers asked nine popular models hundreds of test questions. With a plain prompt, only about 5% of answers included any sign of doubt, a "probably" or an "I think."
+
+When the models did use words like "definitely" or "I'm confident," they were wrong almost half the time. The authors traced part of the problem to how chatbots are tuned on human feedback. People rating answers tended to mark down the hedged ones. We taught the machines that sounding sure pays.
+
+A 2025 research paper from OpenAI makes a related point about how models are tested. Most benchmarks score only right answers, so "I don't know" earns nothing and a guess might earn a point. Like a student facing a multiple-choice exam, a model learns to guess. In one comparison the paper cites, a model that declined to answer about half the time was nearly as accurate as an older one that almost never declined, and made about a third as many mistakes.
+
+## We hear more certainty than is there
+
+The other half of the problem is us. In a study published in Nature Machine Intelligence, a UC Irvine team asked 301 people to judge how likely a chatbot's answers were to be right. People consistently overestimated it. The researchers call the difference between what a model knows and what people think it knows the "calibration gap."
+
+Two things shaped people's judgments. Wording mattered: answers phrased with low confidence were trusted less, and high-confidence wording was trusted more. And length mattered: longer explanations made people more confident, even when they were no more likely to be correct.
+
+> "A long, polished answer can feel like proof. It isn't."
+
+## What a little doubt does
+
+So what happens when an AI admits uncertainty? A Microsoft Research study presented at FAccT 2024 tested this with 404 people answering medical questions with help from an AI search tool that was right only half the time.
+
+When the AI sometimes said "I'm not sure, but…", people agreed with it less, trusted it a little less, and got more answers right: 73%, against 64% when it never hedged. The effect was strongest for the first person. "I'm not sure" worked better than "It's not clear."
+
+It didn't solve everything. When the AI was wrong, people who heard the hedges still did worse than people who had no AI at all. But it moved them in the right direction.
+
+## Doubt has to be honest to help
+
+Hedging only helps if it means something. In the Stanford-led study, people playing a trivia game learned within about 20 rounds which of the AI's signals to believe, and when the AI's confidence matched its accuracy, they did very well. When it sounded sure and was often wrong, they kept trusting it, and the damage lasted even after it improved.
+
+More detail isn't automatically better either. A University of Minnesota study at FAccT 2026 tried showing uncertainty at different levels, from the whole answer down to single words. None of the displays made people more accurate, and one detailed version made people click sources and search the web less often. A confidence label can start to feel like the checking has been done for you.
+
+## A few habits for working with a confident machine
+
+- **Ask how sure it is.** Models hedge far more when you invite them to. Asking "How confident are you, and why?" is a good habit.
+- **Don't measure by length.** A longer explanation is not a more reliable one.
+- **Treat "I'm not sure" as useful.** It's a signal to check, not a failure.
+- **Be wary of "definitely."** Strong words are cheap for a model to produce.
+- **Still check what matters.** A confidence label is a clue, not a fact-check.
+
+## The value of an honest maybe
+
+We often say we want AI that's smarter. We might also want AI that's more honest about the limits of what it knows, and to become people who reward that honesty instead of marking it down. A good colleague says "I'm not sure" when it's true. It's worth asking the same of our tools, and of ourselves.
+
+### Sources
+
+- Zhou, Hwang, Ren and Sap, [Relying on the Unreliable: The Impact of Language Models' Reluctance to Express Uncertainty](https://arxiv.org/html/2401.06730v2), ACL 2024.
+- OpenAI, [Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/), September 2025.
+- UC Irvine School of Social Sciences, [UC Irvine study finds mismatch between human perception and reliability of AI-assisted language tools](https://www.socsci.uci.edu/newsevents/news/2025/2025-01-22-steyvers-uci-study-finds-mismatch-between-human-perception-and-reliability-of-ai-assisted-language-tools.php), on Steyvers et al., Nature Machine Intelligence, January 2025.
+- Kim, Liao, Vorvoreanu, Ballard and Wortman Vaughan, ["I'm Not Sure, But…": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust](https://www.microsoft.com/en-us/research/?p=1030965), FAccT 2024.
+- Villavicencio, Pan and Wang, [Not All Uncertainty Is Equal: How Uncertainty Granularity Shapes Human Verification in LLM-Assisted Decision Making](https://arxiv.org/html/2605.28571), FAccT 2026.
