@@ -11,8 +11,9 @@ const isWinter = SITE_THEME === "winter";
 
 // Christmas and New Year touches on top of winter: a greeting strip above the nav, a string of
 // lights under it, gold sparkles in the home hero's snow and a greeting in the footer.
-// Set to false after the holidays to keep plain winter. They never show with "original".
-const SHOW_HOLIDAYS = true;
+// Off since January 2027 (plain winter). Set to true to bring them back next December.
+// They never show with "original".
+const SHOW_HOLIDAYS = false as boolean;
 export const HOLIDAYS = isWinter && SHOW_HOLIDAYS;
 
 // The year the greeting looks ahead to: next year in December, this year in January.
